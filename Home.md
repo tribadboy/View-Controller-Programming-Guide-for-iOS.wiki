@@ -1,1 +1,3 @@
-Welcome to the View-Controller-Programming-Guide-for-iOS wiki!
+# iOS视图控制器程序设计向导
+   视图控制器是你的app上内部结构的基础。每一款app都至少有
+

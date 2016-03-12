@@ -3,7 +3,7 @@
 ***
 ###目录
 ####**概述**_(Overview)_
-*       视图控制器的地位（The Role of View Controllers)
+*       [视图控制器的地位](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-Role-of-View-Controllers)_（The Role of View Controllers)_
 *       视图控制器的层次（The View Controller Hierarchy)
 *       设计技巧（Design Tips）
 <br>

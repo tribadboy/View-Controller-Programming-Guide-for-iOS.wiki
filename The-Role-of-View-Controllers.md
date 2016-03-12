@@ -72,3 +72,8 @@
 在给定的大小级别下，在任何时间都可能发生更多的细粒度的尺寸变化。当用户转动一个iPhone从肖像到远景时，尺寸级别可能不会改变，但屏幕尺寸通常会改变。当你使用自动布局时，UIKit会自动调整大小和视图的位置来匹配新的尺寸。如有需要，视图控制器可以进行额外的调整。
   
 关于自适应性的更多信息，请参看[自适应性模型](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/TheAdaptiveModel.html#//apple_ref/doc/uid/TP40007457-CH19-SW1)。
+
+<br>
+<align div="right">
+下一篇：视图控制器层次
+<div>

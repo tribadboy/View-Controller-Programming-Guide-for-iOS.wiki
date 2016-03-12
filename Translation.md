@@ -17,7 +17,7 @@
 
 视图控制器的最重要的作用是管理一个分层次的视图。每一个视图控制器有一个根视图，它装入了所有的视图控制器的内容。在这种根视图中，您将添加视图来显示您要展示的内容。图1-1阐明了视图控制器和视图之间的内在关系。视图控制器总是参考其根视图，并且每个视图对它的子视图都有很高的参照性。
 
-##### **Figure 1**-1Relationship between a view controller and its views
+##### **图 1-1 视图控制器和它的子视图之间的关系**
 ![ Figure 1-1Relationship between a view controller and its views](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_ControllerHierarchy_fig_1-1_2x.png)
 
 > NOTE
@@ -28,6 +28,6 @@
 <br>
 一个内容视图控制器管理着它的所有视图。一个容器视图控制器管理它自己的视图，以及它的一个或多个子视图控制器的根视图。容器不能管理其子视图的内容。它只管理根视图，根据容器的设计选择它的大小并且放置它。图1-2说明了拆分视图控制器和它的子视图控制器之间的关系。拆分视图控制器管理其子视图的整体大小和位置，但子视图控制器管理这些视图的实际内容。
 <br>
-##### **Figure 1-2View controllers can manage content from other view controllers**
+##### **图 1-2 视图控制器管理其内容**
 ![Figure 1-2View controllers can manage content from other view controllers](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_ContainerViewController_fig_1-2_2x.png)
 

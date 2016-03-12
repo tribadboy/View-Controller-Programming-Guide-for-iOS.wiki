@@ -50,3 +50,8 @@
 #### 用户的交互作用
 
 视图控制器是一个[响应对象](https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/Responder.html#//apple_ref/doc/uid/TP40009071-CH1)，并有能力处理响应链上的事件。虽然它们能够这样做，视图控制器也很少直接处理触摸事件。相反，视图通常处理自己的触摸事件，并将结果报告给相关[委托](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html#//apple_ref/doc/uid/TP40008195-CH14)或目标对象的方法，在视图控制器中通常也是如此。因此，在视图控制器中的大多数事件是使用委托方法或[动作方法](https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html#//apple_ref/doc/uid/TP40009071-CH3)来处理的。
+<br>
+  
+有关在视图控制器中执行操作方法的更多信息，请参见[用户处理交互](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11)。有关处理其他类型的事件信息，请参看[iOS事件处理指南](https://developer.apple.com/library/ios/documentation/EventHandling/Conceptual/EventHandlingiPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009541)。
+
+####资源管理

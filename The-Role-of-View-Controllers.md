@@ -55,3 +55,20 @@
 有关在视图控制器中执行操作方法的更多信息，请参见[用户处理交互](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW11)。有关处理其他类型的事件信息，请参看[iOS事件处理指南](https://developer.apple.com/library/ios/documentation/EventHandling/Conceptual/EventHandlingiPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009541)。
 
 ####资源管理
+  
+视图控制器对所有视图和它创建的任何对象的负责。[UIViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/cl/UIViewController)类自动处理大多数的视图管理。例如，UIKit自动释放任何与视图相关且不再需要的资源。在你的UIViewController子类，您要对任何您显式创建的对象负责。
+  
+当可用内存不足时，UIKit要求应用程序释放其不再使用的资源。其中一种方法，它通过调用你的视图控制器的[didReceiveMemoryWarning](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didReceiveMemoryWarning)方法。使用该方法来删除您不再需要的或者可以轻易在稍后重建的对象的引用。例如，您可以使用该方法来删除缓存的数据。重要的是要释放尽可能多的内存，因为你正处在内存不足的情况下。消耗过多的内存的应用程序可能会被系统彻底终止来恢复内存。
+  
+####自适应性
+
+视图控制器负责展示其视图，并且调节呈现的方式来匹配当前潜在环境。每一个iOS应用程序可以运行在iPad和几种不同尺寸的iPhone上。不是为每个设备提供不同的视图控制器和视图层次，使用单独的一个视图控制器来适应变化的空间需求应是非常简单的。
+  
+在iOS中，视图控制器需要处理粗粒度和细粒度的多种变化。当视图控制器的特性发生改变时，粗粒度的变化将会发生。特性是指描述整体环境的属性，例如显示规模。两个最重要的特征是视图控制器的水平和垂直的尺寸级别，这指明了视图控制器在给定的容量中拥有多大的空间。你可以使尺寸级别改变来调整你展示视图的方式，正如图1-4所示。当水平的尺寸是规整的，视图控制器就要充分利用额外的水平空间来安排它的内容。当水平尺寸是紧凑的，视图控制器则要垂直地安排其内容。
+
+######图 1-4 根据尺寸改变调整视图
+![根据尺寸改变调整视图](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_SizeClassChanges_fig_1-4_2x.png)
+  
+在给定的大小级别下，在任何时间都可能发生更多的细粒度的尺寸变化。当用户转动一个iPhone从肖像到远景时，尺寸级别可能不会改变，但屏幕尺寸通常会改变。当你使用自动布局时，UIKit会自动调整大小和视图的位置来匹配新的尺寸。如有需要，视图控制器可以进行额外的调整。
+  
+关于自适应性的更多信息，请参看[自适应性模型](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/TheAdaptiveModel.html#//apple_ref/doc/uid/TP40007457-CH19-SW1)。

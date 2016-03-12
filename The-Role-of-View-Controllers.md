@@ -74,4 +74,4 @@
 关于自适应性的更多信息，请参看[自适应性模型](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/TheAdaptiveModel.html#//apple_ref/doc/uid/TP40007457-CH19-SW1)。
 
 <br>
-<div align="right">[下一篇：视图控制器层次](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)</div>
+[<div align="right">下一篇：视图控制器层次</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)

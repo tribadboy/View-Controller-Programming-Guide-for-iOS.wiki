@@ -2,7 +2,6 @@
 ######英文原文 [View Controller Programming Guide for iOS](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/index.html)
 ***
 ###目录
-<br>
 ####**概述**_(Overview)_
 *       视图控制器的地位（The Role of View Controllers)
 *       视图控制器的层次（The View Controller Hierarchy)

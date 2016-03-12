@@ -47,4 +47,6 @@
 一个UIDocument对象是一种方式来管理你的数据并使之与视图控制器分离。一个文档对象是一个控制器对象，该对象知道如何读和写数据来持久存储。当您用一个子类，您将添加任何您需要的逻辑和方法来提取数据，并将其传递给一个视图控制器或应用程序的其他部分。视图控制器可以存储任何其接收到的数据的备份，以使其更容易更新视图，但该文档仍拥有真实的数据。
 <br>
 
-#### 用户的相互作用
+#### 用户的交互作用
+
+视图控制器是一个[响应对象](https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/Responder.html#//apple_ref/doc/uid/TP40009071-CH1)，并有能力处理响应链上的事件。虽然它们能够这样做，视图控制器也很少直接处理触摸事件。相反，视图通常处理自己的触摸事件，并将结果报告给相关[委托](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html#//apple_ref/doc/uid/TP40008195-CH14)或目标对象的方法，在视图控制器中通常也是如此。因此，在视图控制器中的大多数事件是使用委托方法或[动作方法](https://developer.apple.com/library/ios/documentation/General/Conceptual/Devpedia-CocoaApp/TargetAction.html#//apple_ref/doc/uid/TP40009071-CH3)来处理的。

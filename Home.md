@@ -27,6 +27,5 @@
 <br>
 
 ####**修订历史**_（Revision History）_
-*       文档修订历史（Document Revision History）
+*       [文档修订历史](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Document-Revision-History)_（Document Revision History）_
  
-

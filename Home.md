@@ -4,7 +4,7 @@
 ###目录
 ####**概述**_(Overview)_
 *       [视图控制器的角色](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-Role-of-View-Controllers)_（The Role of View Controllers)_
-*       视图控制器的层次（The View Controller Hierarchy)
+*       [视图控制器的层次](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)_（The View Controller Hierarchy)_
 *       设计技巧（Design Tips）
 <br>
 

@@ -17,7 +17,7 @@
 
 视图控制器的最重要的作用是管理一个分层次的视图。每一个视图控制器有一个根视图，它装入了所有的视图控制器的内容。在这种根视图中，您将添加视图来显示您要展示的内容。图1-1阐明了视图控制器和视图之间的内在关系。视图控制器总是参考其根视图，并且每个视图对它的子视图都有很高的参照性。
 
-##### **图 1-1 视图控制器和它的子视图之间的关系**
+###### **图 1-1 视图控制器和它的子视图之间的关系**
 ![ Figure 1-1Relationship between a view controller and its views](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_ControllerHierarchy_fig_1-1_2x.png)
 
 > NOTE
@@ -28,6 +28,19 @@
 <br>
 一个内容视图控制器管理着它的所有视图。一个容器视图控制器管理它自己的视图，以及它的一个或多个子视图控制器的根视图。容器不能管理其子视图的内容。它只管理根视图，根据容器的设计选择它的大小并且放置它。图1-2说明了拆分视图控制器和它的子视图控制器之间的关系。拆分视图控制器管理其子视图的整体大小和位置，但子视图控制器管理这些视图的实际内容。
 <br>
-##### **图 1-2 视图控制器管理其内容**
+###### **图 1-2 视图控制器管理其内容**
 ![Figure 1-2View controllers can manage content from other view controllers](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_ContainerViewController_fig_1-2_2x.png)
+
+关于如何管理你的视图控制器的视图，请参看[view controller](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningYourSubclass.html#//apple_ref/doc/uid/TP40007457-CH7-SW6)。
+
+<br>
+#### 数据编组
+
+视图控制器表现得就像它所管理的视图与您的应用程序的数据之间的中介。[UIViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/cl/UIViewController)类提供的方法和属性，可以让你管理你的应用程序的视觉呈现。当你编写UIViewController的子类时，你可以添加任何所需变量来管理子类中的数据。添加自定义变量创建一个关系如图1-3，在视图控制器参照你提供的数据和视图所使用的数据来呈现。将数据如何在两者间来回移动是你的责任。
+
+###### 图 1-3 视图控制器在数据对象和视图间调停
+![1-3](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_CustomSubclasses_fig_1-3_2x.png)
+
+<br>
+
 

@@ -40,5 +40,5 @@
 ######图2-4 容器和已呈现的视图控制器
 ![图2-4 容器和已呈现的视图控制器](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG-container-and-presented-view-controller_2-4_2x.png)
   
-有关呈现的更多信息，请参看呈现和过渡过程（The Presentation and Transition Process）。
+有关呈现的更多信息，请参看呈现和过渡过程（[The Presentation and Transition Process](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW7)）。
   

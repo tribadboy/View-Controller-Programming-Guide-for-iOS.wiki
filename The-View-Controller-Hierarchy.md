@@ -42,3 +42,5 @@
   
 有关呈现的更多信息，请参看呈现和过渡过程（[The Presentation and Transition Process](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW7)）。
   
+<br>
+[<div align="left">上一篇：视图控制器的角色</div>]()     [<div align="right">下一篇：设计提示</div>]()

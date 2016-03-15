@@ -44,4 +44,4 @@
   
 <br>
 [<div align="right">上一篇：视图控制器的角色</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-Role-of-View-Controllers)
-[<div align="right">下一篇：       设计提示</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)
+[<div align="right">下一篇：　　　　设计提示</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)

@@ -69,3 +69,7 @@
 应用程序可以运行在各种iOS设备中，视图控制器被设计以适应那些设备上不同大小的屏幕。使用内嵌的自适应性支持来响应你的视图控制器上的尺寸和尺寸类的改变，而不是使用单独的视图控制器在不同的屏幕上管理内容。UIKit发送的通知给了你机会在你的用户界面上做大规模和小规模的改变，而无需改变你视图控制器代码中的其余部分。
   
 有关处理自适应性改变的更多信息，请参看自适应性模型（[The Adaptive Model](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/TheAdaptiveModel.html#//apple_ref/doc/uid/TP40007457-CH19-SW1)).
+  
+<br>
+[<div align="right">上一篇：视图控制器层次</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-View-Controller-Hierarchy)
+[<div align="right">下一篇：定义你的子类　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Defining-Your-Subclass)

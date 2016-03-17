@@ -97,3 +97,13 @@
   
 5调用视图控制器[viewDidLoad](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidLoad)方法。使用此方法来添加或删除视图，修改布局约束，并为您的视图加载数据。
   
+在屏幕上显示一个视图控制器的视图之前，UIKit会给你一些额外的机会来准备那些视图在他们被呈现到屏幕上之前和之后。具体来说，UIKit执行以下任务序列： 
+  
+1.调用视图控制器的viewWillAppear：方法来让它知道它将要在屏幕上展示的视图。
+  
+2.更新视图的布局。
+  
+3.在屏幕上显示视图。
+  
+4.当视图在屏幕上时调用[viewDidAppear：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:)方法。
+  

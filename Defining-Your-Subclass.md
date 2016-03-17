@@ -160,3 +160,5 @@
 释放你视图控制器所需的关键数据结构   |  [dealloc](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/index.html#//apple_ref/occ/instm/NSObject/dealloc)                              |重写此方法仅用来执行最后一分钟的队与你视图控制器的清理。该系统会自动释放存储在实例变量和类中属性的对象，这样你就不需要释放这些对象了。
   
   
+[<div align="right">上一篇：设计提示　　　　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Design-Tips)
+[<div align="right">下一篇：实现一个视图控制器　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Implementing-a-Container-View-Controller)

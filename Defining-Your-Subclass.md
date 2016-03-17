@@ -81,4 +81,19 @@
         @IBAction fund myButtonAction(sender: id)
     }
 <br>
-在你的故事板中，记得把你的视图控制器的outlets和行动[连接](https://developer.apple.com/library/ios/recipes/xcode_help-IB_connections/chapters/Connections.html#//apple_ref/doc/uid/TP40014227-CH20)起来，来纠正相应的视图。在你的故事板文件中连接outlets和行动确保当视图被加载时它们已被配置过。有关如何在界面生成器中创建outlet和动作的连接相关的信息，请参阅接口生成器连接帮助([Interface Builder Connections Help](https://developer.apple.com/library/ios/recipes/xcode_help-IB_connections/_index.html#//apple_ref/doc/uid/TP40014227))。有关如何处理应用程序事件的信息，参看[iOS事件处理指南](https://developer.apple.com/library/ios/documentation/EventHandling/Conceptual/EventHandlingiPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009541)。
+在你的故事板中，记得把你的视图控制器的outlets和行动[连接](https://developer.apple.com/library/ios/recipes/xcode_help-IB_connections/chapters/Connections.html#//apple_ref/doc/uid/TP40014227-CH20)起来，来纠正相应的视图。在你的故事板文件中连接outlets和行动确保当视图被加载时它们已被配置过。有关如何在界面生成器中创建outlet和动作的连接相关的信息，请参阅接口生成器连接帮助([Interface Builder Connections Help](https://developer.apple.com/library/ios/recipes/xcode_help-IB_connections/_index.html#//apple_ref/doc/uid/TP40014227))。有关如何处理应用程序事件的信息，参看[iOS事件处理指南](https://developer.apple.com/library/ios/documentation/EventHandling/Conceptual/EventHandlingiPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009541)。  
+  
+##在运行时显示您的视图
+  
+故事板使加载和显示你的视图控制器的视图这个过程变得非常简单。如有需要，UIKit自动从你的故事板文件中加载你的视图。作为加载过程的一部分，UIKit执行以下任务序列：
+  
+1.使用故事板文件中的信息来实例化视图。
+  
+2.连接所有的outlets和动作。
+  
+3.指定视图控制器的[视图](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/view)属性的根视图。
+  
+4调用视图控制器的[awakeFromNib](https://developer.apple.com/library/ios/documentation/UIKit/Reference/NSObject_UIKitAdditions/index.html#//apple_ref/occ/instm/NSObject/awakeFromNib)方法。当这个方法被调用时，视图控制器的特征集合是空的，并且视图可能不在它们的最终位置。
+  
+5调用视图控制器[viewDidLoad](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidLoad)方法。使用此方法来添加或删除视图，修改布局约束，并为您的视图加载数据。
+  

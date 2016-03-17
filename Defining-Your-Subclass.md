@@ -107,3 +107,49 @@
   
 4.当视图在屏幕上时调用[viewDidAppear：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:)方法。
   
+当您添加、删除或修改视图的大小或位置时，请记住添加和删除应用到那些视图的任何约束。在你的视图层次中做出布局相关的变化会使得UIKit把布局标记为“脏”的。在下一个更新周期中，布局引擎利用当前布局约束来计算视图的大小和位置，并将这些更改应用到视图层次结构中。
+  
+有关不使用故事板创建视图的更多信息，请参看文档[UIViewController Class Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/doc/uid/TP40006926)中的视图管理信息。
+  
+  
+##管理视图布局
+  
+当视图的尺寸和位置改变时，UIKit更新了你的视图层次的布局信息。为了使用自动布局配置视图，UIKit占用自动布局引擎并且用它来根据当前的约束更新布局。UIKit也让其他感兴趣的对象，如活动演示控制器，知道布局的变化，使他们能够作出相应的响应。
+  
+在布局过程中，UIKit通知你几点以致于你可以执行额外的与布置相关的任务。使用这些通知来修改你的布局的约束或者在布局约束被使用后进行最后的调整。在布局过程中，UIKit为了每个受影响的视图控制器做如下的事情：
+  
+1.如有需要，更新视图控制器和它的视图的属性集合；参看[When Do Trait and Size Changes Happen?](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/TheAdaptiveModel.html#//apple_ref/doc/uid/TP40007457-CH19-SW6)
+  
+2.调用视图控制器的[viewWillLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewWillLayoutSubviews)方法。
+  
+3.调用当前[UIPresentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/cl/UIPresentationController)对象的[containerViewWillLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewWillLayoutSubviews)方法。
+  
+4.调用根视图的视图控制器的[layoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html#//apple_ref/occ/instm/UIView/layoutSubviews)方法。此方法的默认实现通过使用可用约束来计算新的布局信息。该方法然后遍历视图层次，然后调用每个子视图的layoutSubviews。
+  
+5.给视图申用计算好的布局信息。
+  
+6.调用视图控制器的[viewDidLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidLayoutSubviews)方法。 
+  
+7.调用当前[UIPresentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/cl/UIPresentationController)对象的[containerViewDidLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewDidLayoutSubviews)方法。 
+   
+视图控制器可以使用viewWillLayoutSubviews和viewDidLayoutSubviews方法来执行可能会影响布局过程的额外更新。在布局之前，您可以添加或删除视图，更新视图的大小或位置，更新约束，或更新其他视图相关的属性。布局后，您可以重新加载表格数据，更新其他视图的内容，或者对视图的大小和位置进行最后的调整。
+  
+这里有一些可以高效地管理你的布局的提示：
+  
+* 使用自动布局。使用自动布局创建的约束是一个灵活和简单的方式来把你的内容放在不同的屏幕尺寸上。
+  
+* 充分利用布局指南的顶部和底部。对这些指南的内容，确保您的内容始终是可见的。顶部布局指导因素的位置在状态栏和导航栏的高处。相似地，底部布局指导因素的位置在切换栏和工具栏的高处。
+  
+* 记得在添加或删除视图时更新约束。如果你动态地添加或删除视图，请记住更新相应的约束。
+  
+* 当驱动你的视图控制器的视图时，暂时删除约束。当使用UIKit核心动画驱动视图时，在动画期间删除你的约束并在动画完成后把他们添加回来。如果在动画期间你视图的位置或大小改变了，记住要更新你的约束。
+  
+有关演示控制器和在视图控制器架构中它们所扮演的角色的更多信息，参见呈现和转换过程[The Presentation and Transition Process](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW7)。
+  
+##高效管理内存
+  
+虽然内存分配的大多数方面都由你决定，表4-1列出[UIViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/doc/uid/TP40006926-CH3)的方法，你最可能用来分配或释放内存。大多数释放涉及到移除对象的强引用。未来删除一个对象的强引用，设置指向那个对象的属性和变量为nil。
+  
+######表4-1 申请和释放内存
+——————|——————|—————————
+任务           ｜ 方法         ｜ 讨论

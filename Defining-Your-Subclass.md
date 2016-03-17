@@ -151,5 +151,12 @@
 虽然内存分配的大多数方面都由你决定，表4-1列出[UIViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/doc/uid/TP40006926-CH3)的方法，你最可能用来分配或释放内存。大多数释放涉及到移除对象的强引用。未来删除一个对象的强引用，设置指向那个对象的属性和变量为nil。
   
 ######表4-1 申请和释放内存
-——————|——————|—————————
-任务           ｜ 方法         ｜ 讨论
+
+任务                                | 方法                                     | 讨论
+------------------------------------|-----------------------------------------|------------------------------
+分配视图控制器所需的关键数据结构。     | 初始化方法                               |您的自定义[初始化方法](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Initialization.html#//apple_ref/doc/uid/TP40008195-CH21)（无论是名为init或其他）是负责把视图控制器对象放到一个已知的良好状态。使用这些方法来分配任何需要的数据结构以确保正确的操作。
+分配或加在视图上的数据               |   [viewDidLoad](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/viewDidLoad)                                            |使用viewDidLoad方法加载任何你想要显示的数据对象。在这个方法被调用时，你的视图对象是保证存在的，并在一个已知的良好状态中。
+响应低内存通知                      |  [didReceiveMemoryWarning](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didReceiveMemoryWarning)                                |用这种方法来释放与你的视图控制器相关的所有非关键对象。释放尽可能多的释放内存内存。
+释放你视图控制器所需的关键数据结构   |  [dealloc](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/index.html#//apple_ref/occ/instm/NSObject/dealloc)                              |重写此方法仅用来执行最后一分钟的队与你视图控制器的清理。该系统会自动释放存储在实例变量和类中属性的对象，这样你就不需要释放这些对象了。
+  
+  

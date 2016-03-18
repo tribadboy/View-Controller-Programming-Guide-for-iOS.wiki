@@ -83,3 +83,5 @@ iPhone 4           | 垂直尺寸级别：常规   水平尺寸级别：紧凑|�
 > 永远不要假设你的应用程序将用设备上的特定的尺寸级别显示。当在决定如何配置该对象时，总要检查对象的特征集合中的尺寸级别。
   
   
+[<div align="right">上一篇：创建自定义展示　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Creating-Custom-Presentations)
+[<div align="right">下一篇：建立一个自适应界面　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Building-an-Adaptive-Interface)

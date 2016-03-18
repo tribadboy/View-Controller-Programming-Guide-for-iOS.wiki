@@ -53,3 +53,40 @@
 ##呈现的视图控制器适应一个新风格
   
 呈现的视图控制器在水平上常规和紧凑环境之间自动适应。当从一个水平上常规环境到紧凑环境转换时，UIKit默认改变了内置演示风格到[UiModalPresentationFullScreen](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationFullScreen)。对于自定义呈现风格，你的演示控制器可以确定适应行为，并相应调整呈现。
+  
+对于某些应用程序，适应一个全屏风格可能是一个现实的问题。例如，一个弹出通常通过敲击它的外部边界而消除，但这样做在一个弹出覆盖了整个屏幕的紧凑的环境中是不可能的 ，如图13-3所示。当默认的适应方式是不合适的，你可以告诉UIKit使用不同的风格或呈现完全不同的视图控制器，那更适合于全屏幕方式。
+  
+图13-3 在常规和紧凑环境中的弹出
+![图13-3 在常规和紧凑环境中的弹出](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_popover-in-regular-and-compact-views_13_3_2x.png)
+  
+为一个呈现风格改变一个默认的自适应行为，分配一个[委托](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instp/UIPresentationController/delegate)给相关的演示控制器。你可以使用呈现的视图控制器的[presentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/presentationController)属性来访问演示控制器。演示控制器在做任何与适应性相关的改变前要询问你的委托对象。比起默认方式，该委托可以返回不同的呈现风格，它可以提供另一个视图控制器给呈现控制器来演示。
+  
+使用委托的[adaptivePresentationStyleForPresentatioCcontroller：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAdaptivePresentationControllerDelegate_protocol/index.html#//apple_ref/occ/intfm/UIAdaptivePresentationControllerDelegate/adaptivePresentationStyleForPresentationController:)方法指定不同的呈现风格而非默认风格。当转换到一个紧凑的环境中时，唯一支持的方式便是两个全屏幕方式或[UiModalPresentationNone](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationNone)。返回UIModalPresentationNone告诉演示控制器忽略紧凑的环境，继续使用过去的呈现风格。在弹出的情况下，忽略变化给你在所有的设备上同样的iPad样式的弹出行为。图13-4显示默认的全屏适应与并排不适应，这样你可以比较结果的展示。
+  
+######图13-4 为一个呈现的视图控制器改变自适应行为
+  
+![图13-4 为一个呈现的视图控制器改变自适应行为](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_changing-adaptive-behavior-for-presented-view-controller_13-4_2x.png)
+  
+未来完全替换视图控制器，实现委托的[presentationController：ViewControllerForAdaptivePresentationStyle：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAdaptivePresentationControllerDelegate_protocol/index.html#//apple_ref/occ/intfm/UIAdaptivePresentationControllerDelegate/presentationController:viewControllerForAdaptivePresentationStyle:)方法。当适应一个紧凑的环境时，您可能会使用这种方法将导航控制器插入到您的视图层次结构中，或者加载专为较小的空间设计的视图控制器。
+  
+##实现适应性弹出的提示
+  
+当在水平方向上从常规改变到紧凑时，弹出需要进行额外的操作。水平方向上紧凑的默认行为弹出它，为了改变成全屏的呈现。因为弹出通常通过敲击弹出的外部边界来解除，改变成全屏幕的显示忽略了消除弹出的主要技术。你可以补偿通过做下述的一件事来补偿那个行为：
+  
+* 将弹出的视图控制器压入到现有导航栈。当有一个可用的父导航控制器时，消除弹出并且将弹它的视图控制器压入导航栈。
+  
+* 添加控件将弹出消除当它以全屏幕呈现时。您可以将控件添加到弹出的视图控制器中，但更好的选择是把使用[viewControllerForAdaptivePresentationStyle：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAdaptivePresentationControllerDelegate_protocol/index.html#//apple_ref/occ/intfm/UIAdaptivePresentationControllerDelegate/presentationController:viewControllerForAdaptivePresentationStyle:)方法来给导航控制器交换弹出。使用导航控制器为您提供了一个模型接口和空间来添加一个按钮或其他控件来消除一个内容。
+  
+* 使用演示控制器委托来消除任何适应性变化。获得弹出演示控制器然后分配一个委托给它来实现[adaptivePresentationStyleForPresentationController：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAdaptivePresentationControllerDelegate_protocol/index.html#//apple_ref/occ/intfm/UIAdaptivePresentationControllerDelegate/adaptivePresentationStyleForPresentationController:)方法。从该方法返回UIModalPresentationNone导致弹出继续作为一个弹出被显示。对于更多的信息，参看[Adapting Presented View Controller to a New Style](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/BuildinganAdaptiveInterface.html#//apple_ref/doc/uid/TP40007457-CH32-SW6)。
+  
+##响应尺寸变化
+  
+尺寸变化可能因为许多原因发生，包括下列因素：
+  
+* 基本窗口的尺寸变化，通常是因为方向变化。
+* 一个父视图控制器调整了它的一个子视图控制器的大小。
+* 一个演示控制器改变了它的呈现的视图控制器的尺寸。
+  
+当尺寸发生变化时，UIKit通过标准的布局过程来自动更新可见的视图控制器层次的尺寸和位置。如果您使用自动布局约束来指定你的视图的大小和位置，您的应用程序自动适应任何尺寸的变化，并在不同屏幕大小的设备上运行。
+  
+如果你的自动布局约束是不足以实现你想要的样子，你可以用[viewWillTransitionToSize：withTransitionCoordinator：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfm/UIContentContainer/viewWillTransitionToSize:withTransitionCoordinator:)方法来给你的布局做出改变。您还可以使用该方法来创建额外的动画，来与尺寸改变的动画一起运行。例如，一个接口旋转过程中，你可以使用过渡协调者的[targetTransform](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinatorContext_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitionCoordinatorContext/targetTransform)属性来创建一个你的部分界面的计数器旋转矩阵。

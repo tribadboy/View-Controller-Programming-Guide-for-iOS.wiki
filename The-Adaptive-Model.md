@@ -39,3 +39,30 @@
   
 * 避免使用习语信息来做有关你界面的布局和内容的决定。运行在iPad和iPhone上的应用程序通常显示相同的信息并且应该使用尺寸类进行布局。
   
+##特征和尺寸的变化何时发生
+  
+特征的变化很少发生，但确实发生。UIKit基于潜在环境的变化更新视图控制器的特征。尺寸类特征比显示规模特征更容易改变。如果有的话，习语特征应该很少改变。尺寸类的变化由于以下原因发生：
+  
+* 视图控制器窗口的垂直或水平尺寸类改变，通常是因为一个设备的旋转。
+   
+* 一个容器视图控制器的水平或垂直尺寸类改变。
+  
+* 当前的视图控制器的水平或垂直类根据它的容器而明确变化。
+  
+视图控制器层次结构中的尺寸类的变化，传播到任何子视图控制器中。窗口对象作为该层次结构的根，为其根视图控制器提供基准尺寸类特征。当设备方向在横向和纵向发生变化时，窗口更新它自己的尺寸类信息并且把信息传播给视图控制器层次。容器视图控制器可以毫无修改地把改变传递给子视图控制器，或者它们覆盖每个子视图控制器的特征。
+  
+在iOS 8中，设备可以在横向和纵向方向间旋转。窗口大小的变化伴随着匹配的特征变化被向下传播给视图控制器的层次结构。对于层次中的每个视图控制器，UIKit调用下面的方法来报告这些变化：
+  
+1. [willTransitionToTraitCollection:withTransitionCoordinator:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfm/UIContentContainer/willTransitionToTraitCollection:withTransitionCoordinator:)告诉每个相关视图控制器它的特征将要改变。
+  
+2. [viewWillTransitionToSize:withTransitionCoordinator:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfm/UIContentContainer/viewWillTransitionToSize:withTransitionCoordinator:)告诉每个相关视图控制器它的尺寸将要改变。
+  
+3. [traitCollectionDidChange:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITraitEnvironment_Ref/index.html#//apple_ref/occ/intfm/UITraitEnvironment/traitCollectionDidChange:)告诉每个视图控制器它的特征现在已经改变了。
+  
+行走在视图控制器层次中时，UIKit把改变报告给一个视图控制器只有在变化需要报告时。如果一个容器视图控制器覆盖了其子类的尺寸类，当容器的尺寸类改变时，那些子类不会被通知那些孩子不通知。类似地，如果一个视图控制器的视图具有固定的宽度和高度，它不会接收尺寸改变的通知。
+  
+图12-2显示一个视图控制器的特征和视图尺寸如何被更新当一台iPhone 6发生旋转时。一个从纵向到横向的旋转改变了屏幕的垂直尺寸类，从常规到紧凑。尺寸类变化和相应的视图大小的变化，然后被传播到视图控制器层次结构。在驱动视图到它的新尺寸时，UIKit在调用视图控制器的traitCollectionDidChange方法前用于尺寸类和视图大小变化。
+  
+######图12-2 更新视图控制器的特征和视图尺寸
+![图12-2 更新视图控制器的特征和视图尺寸](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_RotationTraits_fig_13-2_2x.png)
+  

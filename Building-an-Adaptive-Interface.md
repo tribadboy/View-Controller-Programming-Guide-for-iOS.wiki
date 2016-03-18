@@ -90,3 +90,6 @@
 当尺寸发生变化时，UIKit通过标准的布局过程来自动更新可见的视图控制器层次的尺寸和位置。如果您使用自动布局约束来指定你的视图的大小和位置，您的应用程序自动适应任何尺寸的变化，并在不同屏幕大小的设备上运行。
   
 如果你的自动布局约束是不足以实现你想要的样子，你可以用[viewWillTransitionToSize：withTransitionCoordinator：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfm/UIContentContainer/viewWillTransitionToSize:withTransitionCoordinator:)方法来给你的布局做出改变。您还可以使用该方法来创建额外的动画，来与尺寸改变的动画一起运行。例如，一个接口旋转过程中，你可以使用过渡协调者的[targetTransform](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinatorContext_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitionCoordinatorContext/targetTransform)属性来创建一个你的部分界面的计数器旋转矩阵。
+  
+<br>
+[<div align="right">上一篇：自适应模型</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-Adaptive-Model)

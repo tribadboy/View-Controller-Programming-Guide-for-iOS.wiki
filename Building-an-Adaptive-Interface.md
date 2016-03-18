@@ -34,3 +34,7 @@
 ##改变子视图控制器的特征
   
 子视图控制器默认继承父视图控制器的属性。像尺寸级别属性，子视图控制器与父视图控制器具有相同的属性可能没什么意义。例如，在一个常规的环境视图控制器可能需要指定一个紧凑的尺寸类给一个或多个字视图控制器来反映减少的空间量。当实现一个容器视图控制器时，你修改字视图控制器的属性通过调用容器视图控制器的[setOverrideTraitCollection:forChildViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/setOverrideTraitCollection:forChildViewController:)方法。
+  
+清单13-1说明如何创建一组新的特征并把它们与其子视图控制器相联系。你执行这个父视图控制器的代码，并只需要做一次。重写的属性保留在子视图控制器中直到你再次改变它们或直到你从你的视图控制器层次结构中移除了字视图控制器。
+  
+######清单13-1 改变字视图控制器的属性

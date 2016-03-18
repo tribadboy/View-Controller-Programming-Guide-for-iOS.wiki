@@ -38,3 +38,12 @@
 清单13-1说明如何创建一组新的特征并把它们与其子视图控制器相联系。你执行这个父视图控制器的代码，并只需要做一次。重写的属性保留在子视图控制器中直到你再次改变它们或直到你从你的视图控制器层次结构中移除了字视图控制器。
   
 ######清单13-1 改变字视图控制器的属性
+  
+    UITraitCollection* horizTrait =                [UITraitCollection      
+                 traitCollectionWithHorizontalSizeClass:UIUserInterfaceSizeClassRegular];
+    UITraitCollection* vertTrait = [UITraitCollection
+                 traitCollectionWithVerticalSizeClass:UIUserInterfaceSizeClassCompact];
+    UITraitCollection* childTraits = [UITraitCollection
+                 traitCollectionWithTraitsFromCollections:@[horizTrait, vertTrait]];
+ 
+    [self setOverrideTraitCollection:childTraits forChildViewController:self.childViewControllers[0]];   

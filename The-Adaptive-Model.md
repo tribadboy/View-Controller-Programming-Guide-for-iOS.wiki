@@ -26,3 +26,16 @@
 [verticalSizeClass](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITraitCollection_ClassReference/index.html#//apple_ref/occ/instp/UITraitCollection/verticalSizeClass)|[UIUserInterfaceSizeClassRegular](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIKitDataTypesReference/index.html#//apple_ref/c/econst/UIUserInterfaceSizeClassRegular)|这个特点告知了你的界面的一般高度。如果你的设计要求你的所有内容都能填充在屏幕上，而不需要滚动条，就可以使用这个特征来进行布局决策。
 [displayScale](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITraitCollection_ClassReference/index.html#//apple_ref/occ/instp/UITraitCollection/displayScale)|2.0 |这个特征告知了是否内容显示在Retina屏上或是一个标准分辨率屏上。使用它（如有需要—）来做像素级的布局决策或选择一张图像的哪个版本来显示。
 [userInterfaceIdiom](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITraitCollection_ClassReference/index.html#//apple_ref/occ/instp/UITraitCollection/userInterfaceIdiom)|[UIUserInterfaceIdiomPhone](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIDevice_Class/index.html#//apple_ref/c/econst/UIUserInterfaceIdiomPhone)|这种特点提供了向后兼容的能力，并传告知你的应用程序正在运行的设备类型。尽可能避免使用这个特征。对于布局决策，使用水平和垂直大尺寸类来代替。
+  
+使用特征来决定如何呈现你的用户界面。当在界面生成器中建立界面时，使用特征来改变你显示的视图和图像，或者使用它们来申用不同的约束集。许多UIKit类，像UIImageAsset，使用您指定的特征来剪裁它们生成的信息。
+  
+这里有一些提示帮助你理解何时使用不同种类的特征：
+  
+* 使用尺寸类来对你的界面进行粗略的修改。尺寸类改变，是一个适当的时间添加或删除视图，添加或删除子视图控制器，或更改你的布局约束。你也可以什么都不做，然后使用它现成的布局约束让你的界面适应自动适应。
+  
+* 永远不要假设一个尺寸类与一个视图特定的宽度或高度相一致。您的视图控制器的尺寸类可以因为许多原因改变。例如，苹果手机上的一个容器视图控制器可以使其一个子视图在水平上经常强制它来显示各种内容。
+  
+* 视情况使用界面生成器为每个尺寸类指定不同的不拘约束。使用界面生成器指定约束比你自己添加和删除约束要简单得多。视同控制器通过在故事版申用合适的约束来自动处理尺寸类的改变。有关给不同尺寸类配置布局约束的信息，请参看[Configuring Your Storyboard to Handle Different Size Classes](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/BuildinganAdaptiveInterface.html#//apple_ref/doc/uid/TP40007457-CH32-SW2)。
+  
+* 避免使用习语信息来做有关你界面的布局和内容的决定。运行在iPad和iPhone上的应用程序通常显示相同的信息并且应该使用尺寸类进行布局。
+  

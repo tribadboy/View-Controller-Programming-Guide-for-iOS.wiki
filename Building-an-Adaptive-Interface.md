@@ -49,3 +49,7 @@
     [self setOverrideTraitCollection:childTraits forChildViewController:self.childViewControllers[0]];   
   
 当父视图控制器的属性改变时，子视图控制器继承了任何不回被其父视图控制器明确重写的属性。例如，当父视图的水平尺寸级别从常规变到紧凑时，在前面的例子中的子视图控制器保留其常规水平尺寸级别。然而，如果[displayScale](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITraitCollection_ClassReference/index.html#//apple_ref/occ/instp/UITraitCollection/displayScale)属性变化，字视图控制器继承新值。
+  
+##呈现的视图控制器适应一个新风格
+  
+呈现的视图控制器在水平上常规和紧凑环境之间自动适应。当从一个水平上常规环境到紧凑环境转换时，UIKit默认改变了内置演示风格到[UiModalPresentationFullScreen](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationFullScreen)。对于自定义呈现风格，你的演示控制器可以确定适应行为，并相应调整呈现。

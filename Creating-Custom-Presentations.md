@@ -33,7 +33,25 @@ UIKit给标准的呈现方式提供演示控制器。当你设置一个视图控
   
 4. 从你的演示控制器中得到[presentedView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/presentedView)。通过该方法返回的是视图被animator对象就位。通常情况下，此方法返回呈递的视图控制器的根视图。如有需要，你的演示控制器可以用自定义背景视图替换那个视图。如果你指定一个不同的视图，你必须将呈现的视图控制器的根视图嵌入到你的视图层次结构中。
   
-5. 执行过渡动画。过渡动画包括了由动画对象和任何你配置的动画创建的一个主题为了运行在主动画的旁边。有关过渡动画的信息，参看[The Transition Animation Sequence](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/CustomizingtheTransitionAnimations.html#//apple_ref/doc/uid/TP40007457-CH16-SW2)。在动画期间，UIKit调用你的演示控制器的containerViewWillLayoutSubviews和containerViewDidLayoutSubviews方法以致于你能够调整你的自定义的视图的布局，如有需要。
+5. 执行过渡动画。过渡动画包括了由动画对象和任何你配置的动画创建的一个主题为了运行在主动画的旁边。有关过渡动画的信息，参看[The Transition Animation Sequence](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/CustomizingtheTransitionAnimations.html#//apple_ref/doc/uid/TP40007457-CH16-SW2)。在动画期间，UIKit调用你的演示控制器的[containerViewWillLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewWillLayoutSubviews)和[containerViewDidLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewDidLayoutSubviews)方法以致于你能够调整你的自定义的视图的布局，如有需要。
   
 6. 当过渡动画节后时调用[presentationTransitionDidEnd](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/presentationTransitionDidEnd:)方法。
   
+在消除期间，UIKit：
+  
+1. 从当前可见的视图控制器中获得你的自定义的演示控制器。
+  
+2. 为了动画和交互动画对象询问过渡委托（若有的话）。
+  
+3. 调用你的演示控制器的[dismissalTransitionWillBegin](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/dismissalTransitionWillBegin)方法。你对于这个方法的实现应该添加自定义视图于视图层次之中，并且配置那些视图的动画。
+  
+4. 从你的演示控制器中获得已有的[presentedView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/presentedView)。
+  
+5. 执行过渡动画。过渡动画包括了由动画对象和任何你配置的动画创建的一个主题为了运行在主动画的旁边。有关过渡动画的信息，参看[The Transition Animation Sequence](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/CustomizingtheTransitionAnimations.html#//apple_ref/doc/uid/TP40007457-CH16-SW2)。在动画期间，UIKit调用你的演示控制器的[containerViewWillLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewWillLayoutSubviews)和[containerViewDidLayoutSubviews](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/containerViewDidLayoutSubviews)方法以致于你能够调整你的自定义的视图的布局，如有需要。
+  
+6. 当过渡结束时调用[dismissalTransitionDidEnd：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/dismissalTransitionDidEnd:)方法。
+  
+在演示过程中，你的演示控制器的[frameOfPresentedViewInContainerView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/frameOfPresentedViewInContainerView)和presentedView方法可能被调用基础，因此你的实现应该尽可能快的返回。不仅如此，你的presentedView方法的实现应该不去尝试建立视图层次。视图层次应该在方法被调用时已经被配置。
+  
+  
+##创建一个自定义演示控制器

@@ -138,3 +138,38 @@ UIKit给标准的呈现方式提供演示控制器。当你设置一个视图控
             [[self dimmingView] setAlpha:1.0];
         }
     }
+  
+  
+在演示结束时，用presentationTransitionDidEnd：方法处理由于演示的取消造成的清理。一个交互式的动画对象可能在其临界条件不满足时取消过渡。当这种情况发生时，UIKit用NO值调用presentationTransitionDidEnd：方法。当一个取消发生时，删除任何你在演示开始阶段添加的自定义视图并且返回任何其他视图给它们之前的配置，如清单11-4所示。
+  
+######清单11-4 处理一个已取消的演示
+  
+    - (void)presentationTransitionDidEnd:(BOOL)completed {
+        // If the presentation was canceled, remove the dimming view.
+        if (!completed)
+            [self.dimmingView removeFromSuperview];
+    }
+  
+当视图控制器被解除时，使用dismissaltTansitionDidEnd：方法从视图层次结构中删除您的自定义视图。如果你想让你的视图消失，用dismissalTransitionDidEnd方法设置那些动画。清单11-5显示了这些方法的实现来移除之前例子中的调光视图。总是检查dismissalTransitionDidEnd方法的参数来看是否解除是成功的或是取消的。
+  
+######清单11-5 解除演示的视图
+  
+    - (void)dismissalTransitionWillBegin {
+        // Fade the dimming view back out.
+        if([[self presentedViewController] transitionCoordinator]) {
+            [[[self presentedViewController] transitionCoordinator]
+               animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>
+                                            context) {
+                [[self dimmingView] setAlpha:0.0];
+            } completion:nil];
+        }
+        else {
+            [[self dimmingView] setAlpha:0.0];
+        }
+    }
+ 
+    - (void)dismissalTransitionDidEnd:(BOOL)completed {
+        // If the dismissal was successful, remove the dimming view.
+        if (completed)
+            [self.dimmingView removeFromSuperview];
+    }

@@ -122,3 +122,24 @@
   
 一个动画对象是任何采用UIViewControllerAnimatedTransitioning协议的对象。一个动画对象创建了可以在一段固定时间执行的动画。一个动画对象的关键是它的[animateTransition：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法，您可以用它来创建实际的动画。动画过程大致分为以下几个部分：
   
+1. 获得动画参数。
+  
+2. 使用内核动画或[UIView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIView_Class/index.html#//apple_ref/occ/cl/UIView)动画方法来创建动画。
+  
+3. 清理并完成过渡。
+  
+####获得动画参数
+  
+当执行你的动画的时候，传递的上下文过渡对象给你的animateTransition：方法包含了使用的数据。永远不要使用自己的缓存信息或从你的视图控制器中获取的信息，当你可以从上下文过渡对象中获得更多的最新信息时。呈现并解除视图控制器有时涉及了视图控制器外的对象。例如，自定义演示控制器可以添加背景视图作为演示的一部分。上下文过渡对象需要额外的视图和对象进行考虑，并为你提供动画的正确视图。
+  
+* 调用[viewControllerForkey：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewControllerForKey:)方法两次来获得在过渡中参与的“from”和“to”视图控制器。永远不要假设你知道哪个视图控制器参加了过渡。UIKit会改变视图控制器当适应了一个新的特征环境或响应来自应用程序的请求时。
+  
+* 调用[containerView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/containerView)方法来获得动画的父视图。把所有关键子视图添加到此视图之中。例如，在演示过程中，添加已呈现的视图控制器的视图到这个视图中。
+   
+* 调用[viewForkey：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewForKey:)方法来获得被添加或被移除的视图。视图控制器的视图在一个过渡过程中可能不会是唯一被添加或删除的。一个演示控制器可以将视图插入到必须被添加或删除的层次结构中。viewForkey：方法返回根视图，它包含一切您添加或删除所需要的内容。
+  
+* 调用[finalFrameForController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/finalFrameForViewController:)方法来获得最终的矩形框架，为了正在被添加或删除的视图。
+  
+上下文过渡对象使用“from”和“to”的名称来识别在过渡中设计的视图控制器、视图和矩形框架。“from“视图控制器总是一个在过渡的开始阶段视图出现在屏幕上的视图控制器，“to“视图控制器是一个在过渡结束时视图将变为可见的视图控制器。正如你在图10-4所见的，“from”和“to”视图控制器在演示和解除之间交换了位置。
+  
+######图10-4 from和to对象

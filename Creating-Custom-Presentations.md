@@ -173,3 +173,37 @@ UIKit给标准的呈现方式提供演示控制器。当你设置一个视图控
         if (completed)
             [self.dimmingView removeFromSuperview];
     }
+  
+  
+##把你的演示控制器出售个UIKit
+  
+当呈现一个演示控制器时，使用你自定义的演示控制器做下述事情来显示它：
+  
+* 设定已呈现的视图控制器的[modalPresentationStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalPresentationStyle)属性来给UIModalPresentationCustom。
+  
+* 给已呈现的视图控制器的[transitioningDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/transitioningDelegate)属性指定一个过渡委托。
+  
+* 实现过渡委托中的[presentationControllerForPresentedViewController:presentingViewController:sourceViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitioningDelegate/presentationControllerForPresentedViewController:presentingViewController:sourceViewController:)方法。
+  
+UIKit调用你的过渡委托的presentationControllerForPresentedViewController:presentingViewController:sourceViewController:方法你当它需要你的演示控制器的时候。你对这个方法的实现应该如清单11-6显示的那个一样简单。简单地创建您的演示控制器，配置它，并返回它。如果你从这个方法返回nil，UIKit使用全屏幕演示风格呈现这个视图控制器。
+  
+######清单11-6 创建一个自定义演示控制器
+  
+    - (UIPresentationController *)presentationControllerForPresentedViewController:
+                                     (UIViewController *)presented
+             presentingViewController:(UIViewController *)presenting
+                sourceViewController:(UIViewController *)source {
+     
+        MyPresentationController* myPresentation = [[MyPresentationController]
+           initWithPresentedViewController:presented presentingViewController:presenting];
+     
+        return myPresentation;
+    }
+  
+  
+##适应不同的尺寸类
+  
+当在屏幕上演示时，UIKit通知您的演示控制器当改变发生在基本特征或容器的视图大小上时。这种变化通常发生在一个设备旋转时，但也可能会出现在其他时间。您可以使用特性和尺寸通知来调整您演示的自定义视图，并适当地更新您的演示样式。
+  
+有关如何适应新的特征和尺寸的更多信息，请参看[Building an Adaptive Interface](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/BuildinganAdaptiveInterface.html#//apple_ref/doc/uid/TP40007457-CH32-SW1)。
+  

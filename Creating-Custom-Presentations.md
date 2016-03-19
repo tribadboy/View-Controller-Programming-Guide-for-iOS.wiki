@@ -55,3 +55,86 @@ UIKit给标准的呈现方式提供演示控制器。当你设置一个视图控
   
   
 ##创建一个自定义演示控制器
+  
+要实现一个自定义的样式，子类uipresentationcontroller和添加代码来创建视图和动画为了你的演示。当创建自定义演示控制器时，考虑以下问题：
+  
+* 你想要添加什么视图？
+  
+* 你想怎样驱动屏幕上额外的视图？
+  
+* 呈现的视图控制器的大小应该是多少？
+  
+* 演示该怎样在水平常规和水平紧凑间适应？
+  
+* 当演示结束时呈现的视图控制器的视图应该被移除么？
+  
+这些决定需要重写UIPresentationController类的不同方法。
+  
+####设定呈现的视图控制器的框架
+  
+您可以修改所呈现的视图控制器的矩形框架，以便它只填充可用空间的一部分。默认情况下，一个提交的视图控制器的大小来完全填充容器视图的框架。为了改变矩形框架，覆盖你的演示控制器的[frameOfPresentedViewInContainerView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/instm/UIPresentationController/frameOfPresentedViewInContainerView)方法。清单11-1显示了一个例子：框架被改变仅覆盖了容器视图的右半边。在这种情况下，演示控制器使用背景调光视图来覆盖容器的另一半。
+  
+######清单11-1 改变提交的视图控制器的框架
+  
+    - (CGRect)frameOfPresentedViewInContainerView {
+        CGRect presentedViewFrame = CGRectZero;
+        CGRect containerBounds = [[self containerView] bounds];
+ 
+        presentedViewFrame.size = CGSizeMake(floorf(containerBounds.size.width / 2.0),
+                                         containerBounds.size.height);
+        presentedViewFrame.origin.x = containerBounds.size.width -
+                                    presentedViewFrame.size.width;
+        return presentedViewFrame;
+    }
+  
+####管理和驱动定制视图
+  
+自定义演示通常涉及向所呈现内容添加自定义视图。使用自定义视图来实现纯粹的视觉装饰或使用它们给演示增添实践行为。例如，一个背景视图可能包括手势识别来跟踪在呈现内容外边界的特定行为。
+  
+演示控制器负责创建和管理与其演示相关联的所有自定义视图。通常，在您的演示控制器的初始化过程中创建自定义视图。列表11-2显示一个自定义视图控制器（创建自己的调光视图）的初始化方法。这种方法创建的视图，并执行一些最低配置。
+  
+######列表11-2 初始化演示控制器
+  
+    - (instancetype)initWithPresentedViewController:(UIViewController *)presentedViewController
+                    presentingViewController:(UIViewController *)presentingViewController {
+        self = [super initWithPresentedViewController:presentedViewController
+                         presentingViewController:presentingViewController];
+        if(self) {
+            // Create the dimming view and set its initial appearance.
+            self.dimmingView = [[UIView alloc] init];
+            [self.dimmingView setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.4]];
+            [self.dimmingView setAlpha:0.0];
+        }
+        return self;
+    }
+  
+你使用presentationTransitionWillBegin方法在屏幕上驱动定制视图。在该方法中，设定您的自定义视图并将它们添加到容器视图中，正如清单11-3所示。使用已呈现的或正在呈现的视图控制器的过渡协调器来创建任何动画。在该方法中不要修改已呈现的视图控制器的视图。该动画对象负责驱动已呈现的视图控制器置于矩形框架之中，该矩形由你的frameOfPresentedViewInContainerView方法返回。
+  
+######清单11-3 驱动屏幕上的调光视图
+  
+    - (void)presentationTransitionWillBegin {
+        // Get critical information about the presentation.
+        UIView* containerView = [self containerView];
+        UIViewController* presentedViewController = [self presentedViewController];
+     
+        // Set the dimming view to the size of the container's
+        // bounds, and make it transparent initially.
+        [[self dimmingView] setFrame:[containerView bounds]];
+        [[self dimmingView] setAlpha:0.0];
+     
+        // Insert the dimming view below everything else.
+        [containerView insertSubview:[self dimmingView] atIndex:0];
+     
+        // Set up the animations for fading in the dimming view.
+        if([presentedViewController transitionCoordinator]) {
+            [[presentedViewController transitionCoordinator]
+                   animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>
+                                                context) {
+                // Fade in the dimming view.
+                [[self dimmingView] setAlpha:1.0];
+            } completion:nil];
+        }
+        else {
+            [[self dimmingView] setAlpha:1.0];
+        }
+    }

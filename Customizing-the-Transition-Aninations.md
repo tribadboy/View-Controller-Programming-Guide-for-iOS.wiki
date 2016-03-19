@@ -246,6 +246,90 @@
     }
 
   
+##动画后清理
+  
+在过渡动画的结束后，你调用[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法是很重要的。调用那个方法调告诉UIKit，过渡完成，用户可以开始使用已呈现的视图控制器。方法调用也引发一连串的其他完成例程，包括一个从[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法中来到和动画对象自己的[animationEnded：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animationEnded:)方法。调用completeTransition:方法的最好地方便是你的动画块的完成处理器中。
+  
+因为过渡可以取消，你应该使用上下文过渡对象的[transitionWasCancelled](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/transitionWasCancelled)方法的返回值来确定需要什么清理。当演示被取消时，你的动画必须撤消操作在视图层次结构上的任何修改。一个成功的解除需要类似的操作。
+  
+##给你的过渡添加交互性
+  
+让你的动画可交互的最简单的方法是使用一个[UIPercentDrivenInteractiveTransition](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPercentDrivenInteractiveTransition_class/index.html#//apple_ref/occ/cl/UIPercentDrivenInteractiveTransition)对象。一个UIPercentDrivenInteractiveTransition对象与您现有的动画对象共同工作来控制动画的时间。它使用的是你提供的已完成的百分比值。所有你所要做的是建立事件处理代码来计算那个完成百分比值并且随着每个新事件到来更新它。
+  
+你可以使用一个UIPercentDrivenInteractiveTransition类或无需子类化。如果你子类化，使用你的子类的初始化方法（或startInteractiveTransition：方法）来进行一次性的你的事件处理代码的设置。在那之后，使用自定义的事件处理代码来计算新的完成百分比值并调用updateInteractiveTransition：方法。当代码确定过渡应完成时，调用finishIteractiveTransition方法。
+  
+清单10-3显示了一个UIPrecentDrivenInteractiveTransition子类的startInteractiveTransition方法的自定义实现。这种方法建立了一个平移手势识别来跟踪触摸事件并安装手势识别器在动画的容器视图中。这也给为以后的使用给上下文过渡提供了参考。
+  
+######清单10-3 配置一个百分比驱动的可交互动画
+  
+    - (void)startInteractiveTransition:(id<UIViewControllerContextTransitioning>)transitionContext {
+       // Always call super first.
+       [super startInteractiveTransition:transitionContext];
+     
+        // Save the transition context for future reference.
+       self.contextData = transitionContext;
+     
+       // Create a pan gesture recognizer to monitor events.
+       self.panGesture = [[UIPanGestureRecognizer alloc]
+                            initWithTarget:self action:@selector(handleSwipeUpdate:)];
+       self.panGesture.maximumNumberOfTouches = 1;
+     
+       // Add the gesture recognizer to the container view.
+       UIView* container = [transitionContext containerView];
+       [container addGestureRecognizer:self.panGesture];
+    }
+  
+一个手势识别器给每个到来的事件调用了它的操作方法。你的动作方法的实现可以使用手势识别器的状态信息来决定的是否手势成功、失败或仍在进行。同时，你可以使用最新的触摸事件信息来为这个手势计算一个新的百分比值。
+  
+清单10-4显示了清单10-3配置的平移手势识别器调用的方法。当新的事件到达时，该方法利用垂直行进距离来计算动画的完成率。当手势结束时，该方法完成了过渡。
+  
+######清单10-4 使用事件来更新动画的进度
+  
+    -(void)handleSwipeUpdate:(UIGestureRecognizer *)gestureRecognizer {
+        UIView* container = [self.contextData containerView];
+     
+        if (gestureRecognizer.state == UIGestureRecognizerStateBegan) {
+            // Reset the translation value at the beginning of the gesture.
+            [self.panGesture setTranslation:CGPointMake(0, 0) inView:container];
+        }
+        else if (gestureRecognizer.state == UIGestureRecognizerStateChanged) {
+            // Get the current translation value.
+            CGPoint translation = [self.panGesture translationInView:container];
+     
+            // Compute how far the gesture has travelled vertically,
+            //  relative to the height of the container view.
+            CGFloat percentage = fabs(translation.y / CGRectGetHeight(container.bounds));
+     
+            // Use the translation value to update the interactive animator.
+            [self updateInteractiveTransition:percentage];
+        }
+        else if (gestureRecognizer.state >= UIGestureRecognizerStateEnded) {
+            // Finish the transition and remove the gesture recognizer.
+            [self finishInteractiveTransition];
+            [[self.contextData containerView] removeGestureRecognizer:self.panGesture];
+        }
+    }
+  
+>重点
+  
+>计算的值表示整个长度动画的完成百分比。对于交互式动画，你可能要避免动画的非线性效应，如初始速度、阻尼值和非线性完成曲线。这样的效果往往会将事件的接触位置与任何潜在视图的运动分离。
+  
+  
+##创建运行在过渡旁的动画
+  
+在一个过渡中所涉及的视图控制器可以在任何演示或过渡动画的顶部执行额外的动画。例如，一个呈现的视图控制器可以驱动自己的视图层次在过渡过程中，并添加运动效果或其他视觉反馈当过渡发生时。任何对象都可以创建动画，只要是能够访问已呈现或正在呈现的视图控制器的[transitionCoordinator](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/transitionCoordinator)属性。过渡协调器只存在于一个正在进行的过渡中。
+  
+为了创建动画，调用过渡协调器的[animateAlongsideTransition:comletion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinator_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitionCoordinator/animateAlongsideTransition:completion:)或[animateAlongsideTransitionInView:animation:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinator_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitionCoordinator/animateAlongsideTransitionInView:animation:completion:)方法。你提供的块被存储直到过渡开始，那时它们伴随过渡动画的剩余部分被执行。
+  
+  
+##给你的动画使用演示控制器
+  
+对于自定义演示，您可以提供您自己的演示控制器，以给所呈现的视图控制器一个自定义外观。演示控制器管理任何其视图控制器和其内容分离的自定义浏览器。例如，放置在视图控制器视图后面的调光视图将由一个演示控制器管理。事实上，它不管理一个特定的视图控制器的视图意味着你可以使用相同的演示控制器与任何在您的应用程序上的视图控制器。
+  
+你提供了一个自定义演示控制器从已呈现的视图控制器的过渡委托之中。（视图控制器的[modalTransitionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalTransitionStyle)属性必须[UIModalPresentationCustom](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationCustom)。）演示控制器与任何动画对象并行操作。随之动画对象驱动视图控制器的视图就位，演示控制器驱动任何额外的视图就位。在一个过渡的结束时，演示控制器有一个机会来执行任何最终对视图层次结构的调整。
+  
+有关如何创建一个自定义演示控制器的信息，请参看[Creating Custom Presentations](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningCustomPresentations.html#//apple_ref/doc/uid/TP40007457-CH25-SW1)。
+
 
   
 
@@ -254,4 +338,3 @@
   
 
   
-

@@ -58,3 +58,67 @@
 >重点
   
 >在你的动画结束时调用[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法是需要的。UIKit不会结束过渡过程，从而返回你的应用程序的控制，知道你调用了那个方法。
+  
+#### 上下文过渡对象
+  
+过渡动画开始之前，UIKit创建一个过渡上下文对象并用有关如何执行动画的信息填充它。上下文过渡对象是代码中的一个重要组成部分。它实现了UIViewControllerContextTransitioning协议并存储涉及过渡的视图和视图控制器的引用。它还存储有关如何执行该过渡的信息，包括动画是否可交互。你的动画对象需要这些信息来制定并执行实际的动画。
+  
+>重点
+  
+>在设置自定义动画时，总是使用上下文过渡对象中的对象和数据而不是你自己管理的缓存信息。过渡可以发生在各种条件下，其中一些可能改变动画的参数。上下文过渡对象是保证了正确的信息你用来执行动画，而你的缓存信息可能通过你的动画的方法被调用时候变成旧的。
+  
+图10-2显示上下文过渡对象如何与其他对象相互。你的动画对象在其[animateTransition：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法中接收对象。你创建的动画应该在容器视图中放置。例如，当呈现一个视图控制器时，将其作为容器视图的子视图加入。容器视图可能是窗口或有规则的视图，但它始终被配置来运行您的动画。
+  
+######图10-2 上下文过渡对象
+  
+![图10-2 上下文过渡对象](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_transitioning-context-object_10-2_2x.png)
+  
+有关上下文过渡对象的更多信息，请参看[UIViewControllerContextTransitioning Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/doc/uid/TP40013057)。
+  
+####过渡协调器
+  
+无论是内置的过渡还是自定义的过渡，UIKit创建一个过渡协调器对象来方便任何你可能需要只执行的额外的动画。除了从一个视图控制器的演示和解除中，过渡可能会出现当一个界面旋转时或当视图控制器的框架变化时。所有这些过渡都代表视图层次结构的改变。过渡协调器是一种跟踪这些变化并同时显示你的内容的方式。当访问过渡协调器的时候，在受影响的视图控制器的[transitionCoordinator](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/transitionCoordinator)属性中获取对象。过渡协调器只存在于过渡期。
+  
+图10-3显示了过渡协调器对于演示涉及的视图控制器的关系。使用过渡协调器来获取有关过渡的信息，并同时注册您想执行的动画块作为过渡动画。过渡协调器对象遵守[UIViewControllerTransitionCoordinatorContext](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinatorContext_Protocol/index.html#//apple_ref/occ/intf/UIViewControllerTransitionCoordinatorContext)协议，它提供了时间信息、关于动画的当前状态的信息，以及过渡中涉及的视图和视图控制器。当您的动画块被执行时，它们同样接收具有相同信息的上下文对象。
+    
+######图10-3 过渡调节器对象
+  
+![图10-3 过渡调节器对象](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_transition-coordinator-objects_10-3_2x.png)
+  
+有关过渡调节器对象的更过信息，请参看[UIViewControllerTransitionCoordinator Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinator_Protocol/index.html#//apple_ref/doc/uid/TP40013295)。有关你能用来配置你的动画的关联信息的更多内容，请参看[UIViewControllerTransitionCoordinatorContext Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitionCoordinatorContext_Protocol/index.html#//apple_ref/doc/uid/TP40013294)。
+  
+####使用定制动画来呈现一个视图控制器
+  
+为了使用定制动画来呈现一个视图控制器，在你的已存在的视图控制器的行为方法中做下述事情：
+  
+1. 创建你想要呈现的视图控制器。
+   
+2. 创建你的自定义过渡委托对象，并且指定给它视图控制器的[transitioningDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/transitioningDelegate)属性。你的过渡委托的方法应该创建并返回你的自定义的动画对象当被询问之时。
+  
+3. 调用[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法来呈现视图控制器。
+  
+当你调用presentViewController:animated:completion:方法时，UIKit开始了演示的过程。演示在下一个运行循环中开始并且持续直到你的自定义的动画调用了[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法。交互式过渡允许你在过渡正在执行时处理触摸事件，但非交互式过渡运行在动画对象指定的阶段。
+  
+
+  
+##实现过渡委托
+  
+过渡委托的目的是创建并返回你的定制对象。清单10-1展示了你的过度方法的实现可以如何简单。这个例子创建并返回了一个定制动画对象。大多数实际的工作由动画对象本身处理。
+  
+######清单10-1 创建一个动画对象
+  
+    - (id<UIViewControllerAnimatedTransitioning>)
+        animationControllerForPresentedController:(UIViewController *)presented
+                             presentingController:(UIViewController *)presenting
+                                 sourceController:(UIViewController *)source {
+        MyAnimator* animator = [[MyAnimator alloc] init];
+        return animator;
+    }
+  
+你的过渡委托的其他方法可以和前面的清单列出的那个一样简单。你也可以并入自定义的逻辑来返回不同的基于您应用程序当前状态的动画对象。关于过渡委托方法的更多信息，参见[UIViewControllerTransitioningDelegate Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/doc/uid/TP40013060)。
+  
+  
+##实现你的动画对象
+  
+一个动画对象是任何采用UIViewControllerAnimatedTransitioning协议的对象。一个动画对象创建了可以在一段固定时间执行的动画。一个动画对象的关键是它的[animateTransition：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法，您可以用它来创建实际的动画。动画过程大致分为以下几个部分：
+  

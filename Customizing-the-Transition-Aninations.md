@@ -41,11 +41,20 @@
   
 2. UIkit调用动画对象的[transitionDuration](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/transitionDuration:)方法来使动画持续。
   
-3. UIKit调用适当的方法来开始动画：
-  
-＊ 对于非交互式对象，UIKit调用动画对象的[animateTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法。
-  
-＊ 对于交互式对象，UIKit调用交互式对象的[startInteractiveTranstion](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerInteractiveTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerInteractiveTransitioning/startInteractiveTransition:)方法。
+3. UIKit调用适当的方法来开始动画：对于非交互式对象，UIKit调用动画对象的[animateTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法。对于交互式对象，UIKit调用交互式对象的[startInteractiveTranstion](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerInteractiveTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerInteractiveTransitioning/startInteractiveTransition:)方法。
   
 4. UIKit等待一个动画对象来调用上下文过渡对象的[completeTransition](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)。您自定义的动画调用这个方法在它的动画结束时，特别是在动画的结束块中。调用这个方法来结束过渡并且让UIKit知道它能调用[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法的结束处理器并且调用动画对象自己的[animationEnded:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animationEnded:)方法。
   
+当解除一个视图控制器时，UIKit调用你的过渡委托的[animationControllerForDismissedController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitioningDelegate/animationControllerForDismissedController:方法并且执行下述步骤：
+  
+1. UIKit调用过渡委托的[interactionControllerForDimissal:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitioningDelegate/interactionControllerForDismissal:)方法来看看是否一个交互式对象是可用的。如果该方法返回nil，UIKit执行非用户交互的动画。
+  
+2. UIKit调用一个动画对象的[transitionDuration:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/transitionDuration:)方法来使得动画持续。
+  
+3. UIKit调用合适的方法来开始一个动画：对于非交互式的动画，UIKit调用动画对象的[animateTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法。对于交互式对象，UIKit调用交互式对象的[startInteractiveTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerInteractiveTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerInteractiveTransitioning/startInteractiveTransition:)方法。
+  
+4. UIKit等待一个动画对象来调用上下文过渡对象的[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法。你的定制的动画调用这个方法在动画结束之后，特别是在动画的结束块中。调用这个方法结束过渡并且让UIKit知道它能调用[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法的结束处理器并且调用动画对象自己的[animationEnded:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animationEnded:)方法。
+  
+>重点
+  
+>在你的动画结束时调用[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法是需要的。UIKit不会结束过渡过程，从而返回你的应用程序的控制，知道你调用了那个方法。

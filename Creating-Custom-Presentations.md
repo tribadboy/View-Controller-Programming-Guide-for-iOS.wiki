@@ -207,3 +207,7 @@ UIKit调用你的过渡委托的presentationControllerForPresentedViewController
   
 有关如何适应新的特征和尺寸的更多信息，请参看[Building an Adaptive Interface](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/BuildinganAdaptiveInterface.html#//apple_ref/doc/uid/TP40007457-CH32-SW1)。
   
+  
+[<div align="right">上一篇：定制过渡动画</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Customizing-the-Transition-Aninations)
+[<div align="right">下一篇：自适应模型　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/The-Adaptive-Model)
+  

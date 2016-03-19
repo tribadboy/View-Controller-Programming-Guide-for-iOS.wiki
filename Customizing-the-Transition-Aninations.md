@@ -23,4 +23,29 @@
   
 * **演示控制器**。当视图控制器在屏幕上时，演示控制器管理着演示风格。该系统为内置的演示样式提供演示控制器，并且您可以为自己的演示样式提供自定义的演示控制器。有关创建自定义演示控制器的更多信息，请参见[Creating Custom Presentations](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningCustomPresentations.html#//apple_ref/doc/uid/TP40007457-CH25-SW1)。
   
-对一个视图控制器的transitioningdelegate属性分配过渡的代表告诉UIKit你想要执行一个自定义过渡或演示。你的代表可以有选择性地选择它所提供的对象。如果你不提供动画对象，UIKit使用标准的过渡动画视图控制器的modaltransitionstyle财产。090099090
+给一个视图控制器的[transitionDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/transitioningDelegate)属性指定一个过渡委托告诉来UIKit，你想要执行一个自定义过渡或展示。你的委托可以有选择性地选择它所提供的对象。如果你不提供动画对象，UIKit使用视图控制器的[modalTransitionStyle]()属性中的标准过渡动画。
+  
+图10-1 展示了过渡委托和对于已呈现的视图控制器的动画对象见的关系。演示控制器只有当视图控制的[modalPresentationStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalPresentationStyle)属性被设置为[UIModalPresentationCustom](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationCustom)时才被使用。
+  
+######图10-1 自定义的演示和动画对象
+  
+![图10-1 自定义的演示和动画对象](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_custom-presentation-and-animator-objects_10-1_2x.png)
+  
+有关如何实现你的过渡委托的信息，请参看[Implementing the Transitioning Delegate](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/CustomizingtheTransitionAnimations.html#//apple_ref/doc/uid/TP40007457-CH16-SW15)。有关过渡委托对象的方法的更多信息，请参看[UIViewControllerTransitioningDelegate Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/doc/uid/TP40013060)。
+  
+####定制动画序列
+  
+当一个已呈现的视图控制器的[transitioningDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/transitioningDelegate)属性包涵一个有效对象时，UIKit使用你提供的定制动画对象来呈现那个视图控制器。因为它准备一个演示，UIKit调用你的过渡委托的[animationControllerForPresentedController:presentingController:sourceController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitioningDelegate/animationControllerForPresentedController:presentingController:sourceController:)方法来检索定制的过渡对象。如果一个对象是可用的，UIKit执行以下步骤：
+  
+1. UIKit调用过渡委托的[interactionControllerForPresentation:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerTransitioningDelegate_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerTransitioningDelegate/interactionControllerForPresentation:)方法来看看是否一个交互式对象是可用的。如果那个方法返回nil，UIKit执行没有用户交互的动画。
+  
+2. UIkit调用动画对象的[transitionDuration](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/transitionDuration:)方法来使动画持续。
+  
+3. UIKit调用适当的方法来开始动画：
+  
+＊ 对于非交互式对象，UIKit调用动画对象的[animateTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法。
+  
+＊ 对于交互式对象，UIKit调用交互式对象的[startInteractiveTranstion](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerInteractiveTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerInteractiveTransitioning/startInteractiveTransition:)方法。
+  
+4. UIKit等待一个动画对象来调用上下文过渡对象的[completeTransition](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)。您自定义的动画调用这个方法在它的动画结束时，特别是在动画的结束块中。调用这个方法来结束过渡并且让UIKit知道它能调用[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法的结束处理器并且调用动画对象自己的[animationEnded:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animationEnded:)方法。
+  

@@ -159,4 +159,99 @@
   
 演示动画：
   
-* 使用
+* 使用[viewControllerForKey:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewControllerForKey:)和[viewForKey:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewForKey:)方法来检索在过渡中涉及的视图控制器和视图。
+  
+* 设定“to”视图的起始位置。以及把任何其他属性设定为它们的起始值。
+  
+* 从上下文过渡视图的[finalFrameForViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/finalFrameForViewController:)方法中获得“to”视图的结束位置。
+  
+* 把“to”视图作为容器视图的子视图。
+  
+* 创建动画。在你的动画块中，驱动“to”视图到容器视图的最终位置。以及设定任何其他属性作为它们的最终值。在完成块中，调用[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法，并且执行任何其他的清理。
+  
+* 解除动画：使用[viewControllerForKey:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewControllerForKey:)方法和[viewForKey:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/viewForKey:)方法来检索过渡中涉及的视图控制器和视图。计算“from”视图的结束位置。这个视图属于已经呈现的视图控制器（正在被解除）。添加”to“视图作为容器视图的子视图。在演示期间，当过渡完成时，属于正在呈现的视图控制器的视图被移除。结果为，你必须把那个视图添加回容器在一个解除操作的过程中。创建动画。在你的动画块中，驱动“from”视图到它在容器视图中的最终位置。以及设定任何其他属性作为它们的最终值。在完成块中，从你的视图层次中移除“from”视图并且调用[completeTransition:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerContextTransitioning_protocol/index.html#//apple_ref/occ/intfm/UIViewControllerContextTransitioning/completeTransition:)方法。如有需要，执行任何其他的清理。
+  
+<br>
+图10-5显示自定义演示和解除过渡，成对角线地驱动它的视图。在演示过程中，已呈现的视图开始在画面外并且从对角线向左上驱动，直到它是可见的。在解除期间，视图掉转它的方向，向右下驱动直到屏幕再次离开屏幕。
+  
+######图10-5 一个定制的演示和解除
+![图10-5 一个定制的演示解除](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_custom-presentation-and-dismissal_10-5_2x.png)
+  
+清单10-2显示你将如何实现图10-5所示的过渡。在检索到动画需要的对象后，[animateTransition：](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewControllerAnimatedTransitioning_Protocol/index.html#//apple_ref/occ/intfm/UIViewControllerAnimatedTransitioning/animateTransition:)方法计算受影响的视图的框架矩形。在演示过程中，已呈现的视图通过toView变量表示。在解除过程中，被解除的视图是由fromView变量表示。presenting属性是动画对象的自定义属性，过渡委托当它创建动画时设定其为一个合适的值。
+  
+######清单10-2 实现一个对角线演示和解除的动画
+  
+    - (void)animateTransition:(id<UIViewControllerContextTransitioning>)transitionContext {
+        // Get the set of relevant objects.
+        UIView *containerView = [transitionContext containerView];
+        UIViewController *fromVC = [transitionContext
+                viewControllerForKey:UITransitionContextFromViewControllerKey];
+        UIViewController *toVC   = [transitionContext
+                viewControllerForKey:UITransitionContextToViewControllerKey];
+     
+        UIView *toView = [transitionContext viewForKey:UITransitionContextToViewKey];
+        UIView *fromView = [transitionContext viewForKey:UITransitionContextFromViewKey];
+     
+        // Set up some variables for the animation.
+        CGRect containerFrame = containerView.frame;
+        CGRect toViewStartFrame = [transitionContext initialFrameForViewController:toVC];
+        CGRect toViewFinalFrame = [transitionContext finalFrameForViewController:toVC];
+        CGRect fromViewFinalFrame = [transitionContext finalFrameForViewController:fromVC];
+     
+        // Set up the animation parameters.
+        if (self.presenting) {
+            // Modify the frame of the presented view so that it starts
+            // offscreen at the lower-right corner of the container.
+            toViewStartFrame.origin.x = containerFrame.size.width;
+            toViewStartFrame.origin.y = containerFrame.size.height;
+        }
+        else {
+            // Modify the frame of the dismissed view so it ends in
+            // the lower-right corner of the container view.
+            fromViewFinalFrame = CGRectMake(containerFrame.size.width,
+                                          containerFrame.size.height,
+                                          toView.frame.size.width,
+                                          toView.frame.size.height);
+        }
+     
+        // Always add the "to" view to the container.
+        // And it doesn't hurt to set its start frame.
+        [containerView addSubview:toView];
+        toView.frame = toViewStartFrame;
+     
+        // Animate using the animator's own duration value.
+        [UIView animateWithDuration:[self transitionDuration:transitionContext]
+                         animations:^{
+                             if (self.presenting) {
+                                 // Move the presented view into position.
+                                 [toView setFrame:toViewFinalFrame];
+                             }
+                             else {
+                                 // Move the dismissed view offscreen.
+                                 [fromView setFrame:fromViewFinalFrame];
+                             }
+                          }
+                         completion:^(BOOL finished){
+                             BOOL success = ![transitionContext transitionWasCancelled];
+     
+                            // After a failed presentation or successful dismissal, remove the view.
+                             if ((self.presenting && !success) || (!self.presenting && success)) {
+                                 [toView removeFromSuperview];
+                             }
+                       
+                             // Notify UIKit that the transition has finished
+                            [transitionContext completeTransition:success];
+                      }];
+ 
+    }
+
+  
+
+  
+
+  
+
+  
+
+  
+

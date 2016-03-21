@@ -331,7 +331,7 @@
 有关如何创建一个自定义演示控制器的信息，请参看[Creating Custom Presentations](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningCustomPresentations.html#//apple_ref/doc/uid/TP40007457-CH25-SW1)。
 
 <br>
-[<div align="right">上一篇：使用延续符　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)
+[<div align="right">上一篇：使用跳转　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)
 [<div align="right">下一篇：创建自定义展示</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Creating-Custom-Presentations)
   
 

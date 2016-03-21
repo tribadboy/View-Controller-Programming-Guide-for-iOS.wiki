@@ -151,7 +151,8 @@ Unwind跳转让你解除了已经呈现的视图控制器。你在Interface Buil
     }
   
 <br>
-
+[<div align="right">上一篇：展示一个视图控制器</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Presenting-a-View-Controller)
+[<div align="right">下一篇：定制过渡动画　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Customizing-the-Transition-Aninations)
   
 
   

@@ -192,3 +192,7 @@ UIKit调用showViewController:sender：和showDetailViewController：sender方�
 * 你购买或创建了一个库，它预先确定了一个视图控制器类型集合；那些视图控制器的内容被定义在库中提供的故事板里。
   
 * 你有需要被显示在一个外部屏幕上的内容。这种情况下，你可能保持所有与在一个单独的故事板中的替换屏幕相关联的视图控制器。另一种为同样情况的模式便是写一个自定义的链接（segue）。
+  
+<br>
+[<div align="right">上一篇：保存和恢复状态</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Preserving-and-Restoring-State)
+[<div align="right">下一篇：使用链接　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)

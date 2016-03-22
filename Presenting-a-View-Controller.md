@@ -133,3 +133,62 @@ UIKit调用showViewController:sender：和showDetailViewController：sender方�
 视图控制器调用presentviewcontroller:animated:completion:方法可能不是一个实际运行的程序演示。呈现样式类型决定了该视图控制器如何被呈现，包括呈现视图控制器所需的特性。例如，一个全屏呈现必须由一个全屏幕视图控制器启动。如果当前呈现的视图控制器是不适合的，UIKit穿过视图控制器层次直到找到一个。在模式地呈现完成之上，UIKit更新[presentingViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/presentingViewController)和受影响的视图控制器的[presentedViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/presentedViewController)属性。
   
 清单8-1展示了如何程序性地呈现一个视图控制器。当用户添加一个新的方案，应用程序提示用户关于被提供给一个导航控制器的方案的基本信息。一个导航控制器被选择，这样就可以有一个标准的地方放一个“Cancel”和“done”按钮。使用导航控制器还可以在未来更容易地扩展新方案界面。你所要做的就是在导航堆上压入新视图控制器。  
+  
+######清单8-1 程序性地呈现一个视图控制器
+  
+    - (void)add:(id)sender {
+       // Create the root view controller for the navigation controller
+       // The new view controller configures a Cancel and Done button for the
+       // navigation bar.
+       RecipeAddViewController *addController = [[RecipeAddViewController alloc] init];
+     
+       addController.modalPresentationStyle = UIModalPresentationFullScreen;
+       addController.transitionStyle = UIModalTransitionStyleCoverVertical;
+       [self presentViewController:addController animated:YES completion: nil];
+    }
+  
+####在弹出中呈现一个视图控制器
+  
+弹出需要你在能呈现它们之前进行额外的配置。在设定模式呈现样式为[UIModalPresentationPopover](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationPopover)之前，配置下述的与弹出现相关的属性：
+  
+* 设定你的视图控制器的[preferredContentsSize](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/preferredContentSize)为期望的尺寸。
+  
+* 使用相关的[UIPopoverPresentationCotroller](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/occ/cl/UIPopoverPresentationController)对象设定弹出的锚点，对象可以从视图控制器的[popoverPresentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/popoverPresentationController)属性访问。仅设定下述的一个：
+  
+1. 设定[barButtonItem](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/occ/instp/UIPopoverPresentationController/barButtonItem)属性为一个bar button item。
+  
+2. 设定[sourceView](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/occ/instp/UIPopoverPresentationController/sourceView)和[sourceRect](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/occ/instp/UIPopoverPresentationController/sourceRect)属性为一个你的视图中的指定范围。
+  
+如有需要，你能使用[UIPopoverPresentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/occ/cl/UIPopoverPresentationController)对象来给弹出的外貌做出其他的调整。弹出呈现控制器也支持一个委托对象，你能使用它来响应呈现过程间的变化。例如，你能使用委托来响应当弹出出现、消失或在屏幕上重新定位的时候。有关这个对象的更多信息，请参看[UIPopoverPresentationController Class Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPopoverPresentationController_class/index.html#//apple_ref/doc/uid/TP40014327)。
+  
+  
+##解除一个已呈现的视图控制器
+  
+为了解除一个已呈现的视图控制器，调用正在呈现的视图控制器的[dismissViewControllerAnimated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/dismissViewControllerAnimated:completion:)方法。你也在已呈现的视图控制器它自身调用调用这个方法。当你在已呈现的视图控制器上调用这个方法时，UIKit自动转发请求给正在呈现的视图控制器。
+  
+总是在解除前保存一个视图控制器的重要信息。解除一个视图控制器从视图控制器层次结构中移除了它，并且从屏幕中移除了它的视图。如果你没有这个在存储在别处的视图控制器的强引用，解除它释放了与它相关的内存。
+  
+如果已呈现的视图控制器必须返回数据给正在呈现的视图控制器，使用[委托](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html#//apple_ref/doc/uid/TP40008195-CH14)设计模式来促进这个转移。委托使其很容易来在你的应用程序的不同地方复用视图控制器。使用委托，已呈现的视图控制器存储了一个委托对象（实现了正式[协议](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Protocol.html#//apple_ref/doc/uid/TP40008195-CH45)的方法）的引用。随着它收集结果，已呈现的视图控制器在它的委托上调用这些方法。在一个典型的实现中，正在呈现的视图控制器使其自己为它的已呈现的视图控制器的委托。 
+  
+  
+##呈现一个定义在不同故事板中的视图控制器
+  
+尽管你能创建在同一个故事板中的视图控制器间的链接（segues），你不能创建在故事板间的链接。当你想要显示一个存储在不同故事板上的视图控制器时，你必须在呈现它之前明确实例化那个视图控制器，正如清单8-2中所示。这个例子程序地呈现了视图控制器，但你可以把它压入一个导航控制器中或以其他方式显示它。
+  
+######清单8-2 从故事板中加载一个视图控制器
+  
+    UIStoryboard* sb = [UIStoryboard storyboardWithName:@"SecondStoryboard" bundle:nil];
+    MyViewController* myVC = [sb instantiateViewControllerWithIdentifier:@"MyViewController"];
+     
+    // Configure the view controller.
+     
+    // Display the view controller
+    [self presentViewController:myVC animated:YES completion:nil];
+  
+你在你的应用程序上创建多个故事板没有什么需求。然而，这有几种情况是多个故事板可能是有所帮助的：
+  
+* 你有一个大的编程团队，被指定给团队每个部分有用户界面的不同部分。每个团队在不同的故事板中拥有自己用户界面的一部分来最小化冲突。
+  
+* 你购买或创建了一个库，它预先确定了一个视图控制器类型集合；那些视图控制器的内容被定义在库中提供的故事板里。
+  
+* 你有需要被显示在一个外部屏幕上的内容。这种情况下，你可能保持所有与在一个单独的故事板中的替换屏幕相关联的视图控制器。另一种为同样情况的模式便是写一个自定义的链接（segue）。

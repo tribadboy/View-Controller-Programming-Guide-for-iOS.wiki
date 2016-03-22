@@ -117,3 +117,19 @@ showViewController:和showDetailViewController:sender:方法是首选方式来�
 UIKit调用showViewController:sender：和showDetailViewController：sender方法给合适的正在呈现的视图控制器。该视图控制器可以决定如何最好地执行该呈现，并可以改变呈现和过渡样式，如有需要。例如，导航控制器可以将视图控制器压入其导航栈上。
   
 有关在显示视图控制器和程序地呈现它们的区别的信息，请参看[Presenting Versus Showing a View Controller](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW4)。
+  
+####程序地呈现视图控制器
+  
+当直接呈现视图控制器的时候，你告诉UIKit你想新的视图控制器怎样被显示并且它怎样被驱动到屏幕上。
+  
+1. [创建](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/ObjectCreation.html#//apple_ref/doc/uid/TP40008195-CH39)一个你想要呈现的视图控制器对象。当创建一个视图控制器的时候，你有责任用任何它在执行任务中需要的数据来启动它。
+  
+2. 设定你的视图控制器的[modalPresentationStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalPresentationStyle)属性为期望的呈现样式。
+  
+3. 设定视图控制器的[modalTransitionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalTransitionStyle)属性为期望的动画样式。
+  
+4. 调用当前视图控制器的[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法。
+  
+视图控制器调用presentviewcontroller:animated:completion:方法可能不是一个实际运行的程序演示。呈现样式类型决定了该视图控制器如何被呈现，包括呈现视图控制器所需的特性。例如，一个全屏呈现必须由一个全屏幕视图控制器启动。如果当前呈现的视图控制器是不适合的，UIKit穿过视图控制器层次直到找到一个。在模式地呈现完成之上，UIKit更新[presentingViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/presentingViewController)和受影响的视图控制器的[presentedViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/presentedViewController)属性。
+  
+清单8-1展示了如何程序性地呈现一个视图控制器。当用户添加一个新的方案，应用程序提示用户关于被提供给一个导航控制器的方案的基本信息。一个导航控制器被选择，这样就可以有一个标准的地方放一个“Cancel”和“done”按钮。使用导航控制器还可以在未来更容易地扩展新方案界面。你所要做的就是在导航堆上压入新视图控制器。  

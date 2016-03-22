@@ -17,7 +17,7 @@
 
 ####**展示和过渡**_（Presentations and Transitions）_
 *       [展示一个视图控制器](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Presenting-a-View-Controller)_（Presenting a View Controller）_
-*       [使用连线](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)_（Using Segues）_
+*       [使用链接](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)_（Using Segues）_
 *       [定制过渡动画](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Customizing-the-Transition-Aninations)_（Customizing the Transition Animations）_
 *       [创建自定义展示](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Creating-Custom-Presentations)_（Creating Custom Presentations）_
 <br>

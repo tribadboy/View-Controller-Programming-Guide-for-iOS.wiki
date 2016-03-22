@@ -59,6 +59,61 @@
   
 >当使用UIModalPresentationFulScreen样式呈现一个视图控制器时，UIKit通常移除底层视图控制器的视图在过渡动画结束之后。你能阻止那些视图的移除通过制定UIModalpresentationOverCurrentContext样式替代。你可以当已呈现的视图控制器有透明区域时使用哪个样式，来让底层内容显示。
   
+定义了呈现上下文的视图控制器也能够定义过渡动画来使用在呈现的期间。通常情况下，UIKit使用已呈现的视图控制器的[modalTransitionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalTransitionStyle)属性的值来驱动屏幕上的视图控制器。如果呈现上下文视图控制器令它的[providesPresentationContextTransitionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/providesPresentationContextTransitionStyle)设置为YES，UIKit使用视图控制器的modalTransitionStyle属性值替代。
   
-
+当在水平紧凑的环境中过渡时，当前上下文样式适应[UIModalPresentationFullScreen](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationFullScreen)样式。为了改变那个行为，使用自适应的呈现委托来指定一个不同呈现样式或视图控制器。
   
+####定制呈现样式
+  
+[UIModalPresentationCustom](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/c/econst/UIModalPresentationCustom)样式让你使用一个自定义风格来呈现一个视图控制器。创建一个定制样式涉及子类化[UIPresentationController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPresentationController_class/index.html#//apple_ref/occ/cl/UIPresentationController)并且使用它的方法来驱动任何的视图于屏幕之上，也设定已呈现的视图控制器的尺寸和位置。呈现的控制器也处理任何由于已呈现的视图控制器的属性改变而造成的自适应行为。
+  
+有关如何定义一个自定义演示控制器的信息，参看[Creating Custom Presentations](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/DefiningCustomPresentations.html#//apple_ref/doc/uid/TP40007457-CH25-SW1)。 
+  
+过渡样式
+  
+过渡样式定义了用来展示一个已呈现的视图控制器的动画类型。对于内嵌的过渡样式，你指定标准过渡样式中的一个盖尔你想要呈现的视图控制器的[modalTransitionStyle]()属性。当你呈现视图控制器时，UIKit创建符合那种样式的动画。例如，图8-4阐释了标准滑动过渡[UIModalTransitionStyleCoverVertical]()如何驱动屏幕上的视图控制器的。视图控制器B从屏幕外启动，向上驱动并且覆盖到视图控制器A的上方。当视图控制器B被解除时，动画逆转以致于B向下滑动来揭示A。
+  
+######图8-4 一个视图控制器的过渡动画
+  
+![图8-4 一个视图控制器的过渡动画](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_SlideTransition_fig_8-1_2x.png)
+  
+你能使用一个动画对象和过渡委托来创建一个过渡。动画对象创建了过渡动画来把视图控制器放置在屏幕上。过渡委托提供给那个动画对象UIKit于何合适的时间。有关如何实现一个自定义过渡的信息，请参看[Customizing the Transition Aniamtions](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/CustomizingtheTransitionAnimations.html#//apple_ref/doc/uid/TP40007457-CH16-SW1)。
+  
+####呈现与展示一个视图控制器
+  
+[UIViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/cl/UIViewController)类提供了两种方式来显示一个视图控制器：
+  
+* [showViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showViewController:sender:)和[showDetailViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showDetailViewController:sender:)方法提供了最具适应性和灵活性的方法来显示视图控制器。这些方法让呈现的视图控制器决定如何最好的处理呈现。例如，一个容器视图控制器可以囊括视图控制器作为其子视图控制器替代程序地呈现它。默认行为程序地呈现视图控制器。
+  
+* [presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法总是程序地显示视图控制器。调用了那个方法的视图控制器可能最终不会处理呈现但是呈现总是程序性的。这个方法适应水平紧凑环境中的呈现样式。
+  
+showViewController:和showDetailViewController:sender:方法是首选方式来启动呈现。一个视图控制器能够不用了解任何有关视图控制器层次中的余下部分或层次中视图控制器的位置就调用它们。这些方法也使其很容易在你的应用呈现的不同部分复用这个视图控制器，而不用写条件的代码路径。
+  
+  
+##呈现一个视图控制器
+  
+有几种方式来启动视图控制器的呈现：
+  
+* 使用链接来自动呈现视图控制器。链接使用你在Interface Builder中指定的信息来例示和呈现视图控制器。有关如何配置链接的更过信息，参看[Using Segues](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/UsingSegues.html#//apple_ref/doc/uid/TP40007457-CH15-SW1)。
+  
+* 使用[showViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showViewController:sender:)或[showDetailViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showDetailViewController:sender:)方法来显示视图控制器。在自定义的视图控制器中，你能够改变这些方法的行文成更适用于你的视图控制器的东西。
+  
+* 调用[presentViewController:animated:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/presentViewController:animated:completion:)方法来程序地呈现视图控制器。
+  
+有关如何使用这些技术解除你已呈现的视图控制器的信息，参看[Dismissing a Presented View Controller](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW10)。
+  
+####显示视图控制器
+  
+当使用showViewController:sender:和showDetailViewController:sender:方法时，在屏幕上获取一个新的视图控制器的过程是直接的
+  
+1. [创建](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/ObjectCreation.html#//apple_ref/doc/uid/TP40008195-CH39)你想要的呈现的视图控制器。当你创建视图控制器的时候，你有责任用任何执行它的任务时它需要的数据来启动它。
+  
+2. 设定新视图控制器的[modalPresentationStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalPresentationStyle)属性为偏好的呈现样式。这个样式可能不会在最终的呈现中使用。
+  
+3. 设定视图控制器的[modalTranstionStyle](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/modalTransitionStyle)属性为期望的过渡动画样式。这个样式可能不会再最终的动画中使用。
+  
+4. 调用当前视图控制器的[showViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showViewController:sender:)和[showDetailViewController:sender:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/showDetailViewController:sender:)方法。
+  
+UIKit调用showViewController:sender：和showDetailViewController：sender方法给合适的正在呈现的视图控制器。该视图控制器可以决定如何最好地执行该呈现，并可以改变呈现和过渡样式，如有需要。例如，导航控制器可以将视图控制器压入其导航栈上。
+  
+有关在显示视图控制器和程序地呈现它们的区别的信息，请参看[Presenting Versus Showing a View Controller](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/PresentingaViewController.html#//apple_ref/doc/uid/TP40007457-CH14-SW4)。

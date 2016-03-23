@@ -102,3 +102,7 @@ UIKit发送可访问通知来通告您的应用程序相关事件。你的应用
 另一个有用的可以来订阅的通知是[UIAccessibilityVoiceOverStatusChanged](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAccessibility_Protocol/index.html#//apple_ref/c/data/UIAccessibilityVoiceOverStatusChanged)通知。你可以使用该通知检测何时VoiceOver打开或关闭。如果这个通知发生而你的应用程序被暂停，当你的应用程序返回到前台时你会收到通知。
   
 对于一个你可以观察的无障碍通知（accessibility notifications）的清单，请参看[UIAccessibility Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAccessibility_Protocol/index.html#//apple_ref/doc/uid/TP40008786)。
+  
+<br>
+[<div align="right">上一篇：实现一个视图控制器</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Implementing-a-Container-View-Controller)
+[<div align="right">下一篇：保存和恢复状态　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Preserving-and-Restoring-State)

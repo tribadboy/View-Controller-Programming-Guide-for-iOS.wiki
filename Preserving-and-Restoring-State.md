@@ -100,5 +100,51 @@ UIKit使用恢复标识符字符串来在稍后重建视图控制器，因此在
   
 ##编码和解码你的视图控制器状态
   
-对于
+对于被任命保存的对象，UIKit调用对象的[encodeRestorableStateWithCoder:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/encodeRestorableStateWithCoder:)方法来给其一个机会保存其状态。在恢复期间，UIKit调用匹配[decodeRestorableStateWithCoder:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/decodeRestorableStateWithCoder:)方法来解码那个状态并且给那个对象申请它。这些方法的实现都是可选的但对推荐的，对于你的视图控制器来说。你可以使用它们来保存并且恢复一些类型的信息：
+  
+* 任何正在被显示的数据的引用（不是数据自身）。
+  
+* 对于一个容器视图控制器，它的子视图控制器的引用。
+  
+* 关于当前选择的信息。
+  
+* 对于有一个用户配置视图的视图控制器，关于那个视图当前配置的信息。
+  
+在你编码和解码这些方法时，你能编码这个对象和任何被编码器支持的数据类型。对于除了视图和视图控制器之外的所有对象，对象必须采用[NSCoding](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/index.html#//apple_ref/occ/intf/NSCoding)协议并且使用协议中的方法来写其状态。对于视图和视图控制器，编码器不使用NSCoding协议来保存对象的状态。代替的是，编码器保存对象的恢复标识符并且把它加入到保存对象的清单之中，这导致对象的encodeRestorableStateWithCOder:方法被调用。
+  
+你的视图控制器的encodeRestoraStateWithCoder:和decodeRestorableStateWithCoder:方法必须调用super在它们实现的某些场合。调用super给其父类一个机会来保存并恢复任何额外的信息。清单7-2展示了一个样例，这些方法的实现，保存了一个用来标识特定视图控制器的数字的值。
+  
+######清单7-2 编码和解码一个视图控制器的状态
+  
+    - (void)encodeRestorableStateWithCoder:(NSCoder *)coder {
+       [super encodeRestorableStateWithCoder:coder];
+     
+       [coder encodeInt:self.number forKey:MyViewControllerNumber];
+    }
+     
+    - (void)decodeRestorableStateWithCoder:(NSCoder *)coder {
+       [super decodeRestorableStateWithCoder:coder];
+     
+       self.number = [coder decodeIntForKey:MyViewControllerNumber];
+    }
+    
+  
+编码器对象在编码和解码期间并不共享。每一个带有可保存状态的对象收到它自己的编码器对象。唯一编码器的使用意味着你不必担心在你的键中有名空间冲突。然而，不要使用[UIApplicationStateREstorationBundleVersionKey](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIStateRestoring_protocol/index.html#//apple_ref/c/data/UIApplicationStateRestorationBundleVersionKey)、[UIApplicationStateRestorationUserInterfaceIdiomKey](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIStateRestoring_protocol/index.html#//apple_ref/c/data/UIApplicationStateRestorationUserInterfaceIdiomKey)和[UIStateRestorationViewControllerStoryboardKey](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIStateRestoring_protocol/index.html#//apple_ref/c/data/UIStateRestorationViewControllerStoryboardKey)键命名你自己。那些键被UIKit使用来存储有关你的视图控制器状态的额外信息。
+  
+有关编码和解码你的视图控制器的方法的实现的更多信息，请参看[UIViewController Class Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/doc/uid/TP40006926)。
+  
+  
+##保存和恢复你的视图控制器的提示
+  
+当你添加一些对于在视图控制器中状态保存和恢复的支持时，考虑一下指导：
+  
+* 记住你可能不想保存所有的视图控制器。在一些情况下，保存一个视图控制器可能没有意义。例如，如果应用程序正在显示改变，你可能想要取消这个操作并且恢复应用程序成之前的屏幕。在这样一种情况下，你将保存请求了新的口令信息的视图控制器。
+  
+* 避免在恢复期间交互视图控制器的类。状态保存系统编码了它保存的视图控制器的类。在恢复期间，如果你的应用程序返回一个其类不匹配（或不是一个子类）最初的对象的这么一个对象，系统不会请求视图控制器解码任何状态信息。因此，给一个完全不同的视图控制器交换一个旧的视图控制器将不会恢复对象的全状态。
+  
+* 状态保存系统期望你 使用视图控制器当它们被准备的时候。恢复过程依靠你的视图控制器的包含关系来重建你的界面。如果你不使用合适的容器视图控制器，保存系统不能找到你的视图控制器。例如，永远不要内嵌一个视图控制器的视图于一个不同的视图除非在相应的视图控制器间有包含关系。
+  
+
+  
+
   

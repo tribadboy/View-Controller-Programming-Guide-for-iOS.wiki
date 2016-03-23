@@ -104,5 +104,5 @@ UIKit发送可访问通知来通告您的应用程序相关事件。你的应用
 对于一个你可以观察的无障碍通知（accessibility notifications）的清单，请参看[UIAccessibility Protocol Reference](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIAccessibility_Protocol/index.html#//apple_ref/doc/uid/TP40008786)。
   
 <br>
-[<div align="right">上一篇：实现一个视图控制器</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Implementing-a-Container-View-Controller)
-[<div align="right">下一篇：保存和恢复状态　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Preserving-and-Restoring-State)
+[<div align="right">上一篇：实现一个容器视图控制器</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Implementing-a-Container-View-Controller)
+[<div align="right">下一篇：保存和恢复状态　　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Preserving-and-Restoring-State)

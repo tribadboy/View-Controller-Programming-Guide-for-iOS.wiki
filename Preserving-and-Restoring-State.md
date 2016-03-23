@@ -145,6 +145,7 @@ UIKit使用恢复标识符字符串来在稍后重建视图控制器，因此在
 * 状态保存系统期望你 使用视图控制器当它们被准备的时候。恢复过程依靠你的视图控制器的包含关系来重建你的界面。如果你不使用合适的容器视图控制器，保存系统不能找到你的视图控制器。例如，永远不要内嵌一个视图控制器的视图于一个不同的视图除非在相应的视图控制器间有包含关系。
   
 
-  
+[<div align="right">上一篇：可访问性支持　　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Supporting-Accessibility)
+[<div align="right">下一篇：展示一个视图控制器　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Presenting-a-View-Controller) 
 
   

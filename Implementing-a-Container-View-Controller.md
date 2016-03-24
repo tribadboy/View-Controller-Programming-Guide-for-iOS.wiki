@@ -40,3 +40,84 @@
 图5-1显示了一个导航控制器和它的视图的结构。大多数内容域被最上层的子视图控制器填充并且仅有一小部分被导航栏占用。
   
 ######图5-1 导航界面的结构
+  
+![图5-1 导航界面的结构](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG_structure-of-navigation-interface_5-1_2x.png)
+  
+在紧凑和常规两种环境中，一个导航控制器一次仅显示一个子视图控制器。导航控制器调整它的子视图的大小来填充可用空间。
+  
+###例子：分割视图控制器
+  
+[UISplitViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UISplitViewController_class/index.html#//apple_ref/occ/cl/UISplitViewController)对象显示两个视图控制器的内容在以细节为主的安排下。在这样的安排下，一个控制器的内容（master）决定了什么内容被其他的视图控制器显示。这两个视图控制器的可见性被配置，但也被当前的环境所控制。在水平常规的环境中，分割视图控制器并排显示了这两个视图控制器或者它能隐藏master并且若有需要再显示它。在一个紧凑的环境中，分割视图控制器一次仅显示一个视图控制器。
+  
+图5-2显示了在水平常规的环境中一个分割视图界面和它的视图的结构。分割视图控制器它自己默认仅有一个容器视图。在这个例子中，两个子视图被并排显示。子视图的尺寸是可配置的，主（master）视图的可见性也是如此。
+  
+######图5-2 一个分割视图界面
+  
+![图5-2 一个分割视图界面](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/VCPG-split-view-inerface_5-2_2x.png)
+  
+  
+##在Interface Builder中配置一个容器
+  
+为了在设计时创建一个父子容器关系，添加一个容器视图对象到你的故事板场景中，正如图5-3所示。一个容器视图对象是一个占位符对象，表示了一个子视图控制器的内容。使用那个视图来排列和放置与其他容器内的视图相关的子视图控制器的根视图。
+  
+######图5-3 在Interface Builder中添加一个容器视图
+  
+![图5-3 在Interface Builder中添加一个容器视图](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/Art/container_view_embed_2x.png)
+  
+当你加载一个带有一个或多个容器视图的视图控制器时，Interface Builder也与那些视图相关的子视图控制器。子视图控制器必须与父视图控制器同时被实例化，以便于合适的父子关系能够被创建。
+  
+如果没有使用Interface Builder来建立你的父子容器关系，你必须通过添加每一个子视图控制器到容器视图控制器中来程序性地创建那些关系，正如[Addint a Child View Controller to Your Content](https://developer.apple.com/library/ios/featuredarticles/ViewControllerPGforiPhoneOS/ImplementingaContainerViewController.html#//apple_ref/doc/uid/TP40007457-CH11-SW13)所描述的那样。
+  
+  
+##实现一个自定义容器视图控制器
+  
+为了实现一个容器视图控制器，你必须建立在你的视图控制器和其子视图控制器之间的关系。建立这些父子关系是必须的在你尝试管理任何子视图控制器的视图之前。这么做来让UIKit知道你的视图控制器正在管理子视图控制器的尺寸和位置。你能够在Interface Builder中创建这些关系或者程序性地创建它们。当程序性地创建父子关系时，你明确地添加或移除子视图控制器作为你的视图控制器结构的一部分。
+  
+####添加一个视图控制器到你的内容之中
+  
+为了把子视图控制器程序地并入你的内容之中，创建一个父子关系在相关的视图控制器之间通过做一下事情：
+  
+1. 调用你的视图控制器的{addChildViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/addChildViewController:)方法。这个方法告诉UIKit你的容器视图控制器正在管理子视图控制器的视图。
+  
+2. 把子视图控制器的根视图添加到你的容器的视图层次之中。总要记得设定子视图控制器框架的尺寸和位置作为这个过程的一部分。
+  
+3. 添加任何用来管理子视图控制器的根视图的尺寸和位置的约束。
+  
+4. 调用子视图控制器的[didMoveToParentViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didMoveToParentViewController:)方法。
+  
+清单5-1展示了一个容器是如何将一个子视图控制器嵌入到它的容器之中的。在嵌入了父子关系之后，容器设定它的子视图控制器的框架，并且把子视图控制器的视图添加到它自己的视图层次之中。设定子视图控制器的视图框架尺寸是非常重要的，并且保证了视图在你的容器之中正确地显示。在添加视图之后，容器调用子视图控制器的didMoveToParentViewController:方法来给子视图控制器一个机会响应视图所有关系中的变化。
+  
+######清单5-1 添加子视图控制器于一个容器之中
+    
+    - (void) displayContentController: (UIViewController*) content {
+    [self addChildViewController:content];
+    content.view.frame = [self frameForContentController];
+    [self.view addSubview:self.currentClientView];
+    [content didMoveToParentViewController:self];
+    }
+  
+
+在前面的例子中，注意你只能调用子视图控制器的didMoveToParentViewController:方法。这是因为addChildViewController:方法为你调用了子视图控制器的willMoveToParentViewController:方法。你必须亲自调用didMoveToParentViewController:方法的原因，是方法不能被调用直到你把子视图控制器的视图嵌入到你的容器的视图层次之后。
+  
+当使用Auto Layout时，在把子视图控制器添加到容器的视图层次之后，设定约束于容器和子视图控制器之间。你的约束应该仅影响子视图控制器的根视图的尺寸和位置。不要改变根视图或任何其他在子视图控制器的视图层次中的视图的内容。
+  
+####移除一个子视图控制器
+  
+为了从你的内容中移除一个子视图控制器,在视图控制器间移除父子关系通过做以下事情：
+  
+1. 用nil值调用子视图控制器的[willMoveToParentViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/willMoveToParentViewController:)方法。
+  
+2. 移除你配置在子视图控制器的根视图上的约束。
+  
+3. 从你的容器的视图层次中移除子视图控制器的根视图。
+  
+4. 调用子视图控制器的[removeFromParentViewController](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/removeFromParentViewController)方法来定下父子关系的结束。
+  
+移除一个子视图控制器永久地切断了父子关系。只有当你不再需要引用它时，才移除一个子视图控制器。例如，一个导航控制器不会移除它的子视图控制器，当一个新的子视图控制器被压入到导航栈中时。只有当它们从栈中被弹出时，它才移除它们。
+  
+清单5-2展示了你如何从它的容器中移除一个子视图控制器。用nil值调用willMoveToParrentViewController:方法给子视图控制器一个机会来为改变做出准备。removeFromParrentViewController方法也调用了子视图控制器的[didMoveToParrentViewController:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/didMoveToParentViewController:)方法，传递给那个方法一个nil值。设定父视图控制器为nil确定了子视图控制器从你的容器中的移除。
+  
+######清单5-2 从容器中移除子视图控制器
+  
+
+  

@@ -195,4 +195,4 @@ UIKit调用showViewController:sender：和showDetailViewController：sender方�
   
 <br>
 [<div align="right">上一篇：保存和恢复状态</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Preserving-and-Restoring-State)
-[<div align="right">下一篇：使用链接　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)
+[<div align="right">下一篇：使用联线　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Using-Segues)

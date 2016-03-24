@@ -119,5 +119,88 @@
   
 ######清单5-2 从容器中移除子视图控制器
   
+    - (void) hideContentController: (UIViewController*) content {
+       [content willMoveToParentViewController:nil];
+       [content.view removeFromSuperview];
+       [content removeFromParentViewController];
+    }
+  
+####在子视图控制器间的过渡
+  
+当您要驱动一个替换，用另一个替换掉一个子视图控制器，要把一个视图控制器的增加和移除并入过渡动画过程中。在动画之前，确保两个子视图控制器都是内容的一部分，但是让当前的子视图控制器知道它即将离开。在您的动画期间，移动新的子视图控制器的视图到目的位置，并删除旧的子视图控制器的视图。在动画完成后，结束子视图控制器的清除。
+  
+清单5-3展示了一个例子，如何使用过渡动画和另一个交换一个子视图控制器。在这个例子中，新的视图控制器被驱动到当前矩形，这个矩形被现有的子视图控制器占据（被移动到屏幕外）。在动画完成后，完成块从容器中移除了子视图控制器。在这个例子中，[transitionFromViewController:toViewController:duration:options:animations:completion:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/transitionFromViewController:toViewController:duration:options:animations:completion:)方法自动地更新了容器的视图层次，因此你无需自己添加和移除视图。
+  
+######清单5-3 在两个子视图控制器间的过渡
+  
+    - (void)cycleFromViewController: (UIViewController*) oldVC
+                   toViewController: (UIViewController*) newVC {
+       // Prepare the two view controllers for the change.
+       [oldVC willMoveToParentViewController:nil];
+       [self addChildViewController:newVC];
+     
+       // Get the start frame of the new view controller and the end frame
+       // for the old view controller. Both rectangles are offscreen.
+       newVC.view.frame = [self newViewStartFrame];
+       CGRect endFrame = [self oldViewEndFrame];
+     
+       // Queue up the transition animation.
+       [self transitionFromViewController: oldVC toViewController: newVC
+            duration: 0.25 options:0
+            animations:^{
+                // Animate the views to their final positions.
+                newVC.view.frame = oldVC.view.frame;
+                oldVC.view.frame = endFrame;
+            }
+            completion:^(BOOL finished) {
+               // Remove the old view controller and send the final
+               // notification to the new view controller.
+               [oldVC removeFromParentViewController];
+               [newVC didMoveToParentViewController:self];
+            }];
+    }
+  
+  
+####为子视图控制器管理外观更新
+  
+在向容器中添加一个子视图控制器之后，容器自动地发送与外观相关的信息给子视图控制器。这通常是你想要的行为，因为它确保所有事件都被正确地发送。然而，有时，默认的行为可能会发送那些事件，以一种对于你的容器没意义的顺序。例如，如果多个孩子同时改变了它们的视图状态，你可能想合并变化，以便于外观回调都发生在相同的时间以一个更有逻辑的顺序。
+  
+为了接管外观回调的责任，在你的容器视图控制器中重写[shouldAutomaticallyForwardAppearanceMethods](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/shouldAutomaticallyForwardAppearanceMethods)方法并且返回NO，正如清单5-4所示。返回NO值让UIKit知道你的容器视图控制器通知了它的子视图控制器在它的外观上的改变。
+  
+######清单5-4 禁用自动外观转发  
+  
+    - (BOOL) shouldAutomaticallyForwardAppearanceMethods {
+        return NO;
+    }
+  
+当外观过渡发生时，适当地调用子视图控制器的[beginAppearanceTransition:animated:](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/beginAppearanceTransition:animated:)方法或[endAppearanceTransition](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instm/UIViewController/endAppearanceTransition)方法。例如，如果你的容器有一个单独的被一个孩子属性引用的子视图控制器，你的容器将转发这些信息给孩子正如清单5-5所示。
+  
+######当容器出现或消失时转发外观信息
+  
+    -(void) viewWillAppear:(BOOL)animated {
+        [self.child beginAppearanceTransition: YES animated: animated];
+    }
+     
+    -(void) viewDidAppear:(BOOL)animated {
+        [self.child endAppearanceTransition];
+    }
+     
+    -(void) viewWillDisappear:(BOOL)animated {
+        [self.child beginAppearanceTransition: NO animated: animated];
+    }
+     
+    -(void) viewDidDisappear:(BOOL)animated {
+        [self.child endAppearanceTransition];
+    }
+  
+  
+##对建立一个容器视图控制器的建议
+  
+设计，开发和测试一个新的容器视图控制器需要时间。虽然个别的行为是简单的，但是控制器作为一个整体可以是相当复杂的。在实现您自己的容器类时考虑以下提示：
+  
+* 仅访问子视图控制器的根视图。一个容器应该仅访问每个子视图控制器的根视图，那就是说，视图被子视图控制器的[视图](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/view)属性返回。它应该永远不访问子视图控制器的其他任何视图。
+  
+* 
+
 
   

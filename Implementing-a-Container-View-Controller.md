@@ -212,5 +212,7 @@
   
 * 让子视图控制器指定它自己的推荐偏好尺寸。一个有灵活布局的容器使用子视图控制器自己的[preferredContentSize](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfp/UIContentContainer/preferredContentSize)属性来帮助决定子视图控制器的尺寸。
 
-
+<br>
+[<div align="right">上一篇：定义你的子类</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Defining-Your-Subclass)
+[<div align="right">下一篇：可访问性支持</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Supporting-Accessibility)
   

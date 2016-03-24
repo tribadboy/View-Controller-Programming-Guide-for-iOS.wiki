@@ -146,6 +146,6 @@ UIKit使用恢复标识符字符串来在稍后重建视图控制器，因此在
   
 
 [<div align="right">上一篇：可访问性支持　　　　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Supporting-Accessibility)
-[<div align="right">下一篇：展示一个视图控制器　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Presenting-a-View-Controller) 
+[<div align="right">下一篇：呈现一个视图控制器　</div>](https://github.com/tribadboy/View-Controller-Programming-Guide-for-iOS/wiki/Presenting-a-View-Controller) 
 
   

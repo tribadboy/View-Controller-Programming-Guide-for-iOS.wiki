@@ -200,7 +200,17 @@
   
 * 仅访问子视图控制器的根视图。一个容器应该仅访问每个子视图控制器的根视图，那就是说，视图被子视图控制器的[视图](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIViewController_Class/index.html#//apple_ref/occ/instp/UIViewController/view)属性返回。它应该永远不访问子视图控制器的其他任何视图。
   
-* 
+* 子视图控制器应该对它们的容器有最小的了解。一个子视图控制器应该关注于它自己的内容。如果一个容器允许它的行为可被子视图控制器影响，它应该使用[委托](https://developer.apple.com/library/ios/documentation/General/Conceptual/DevPedia-CocoaCore/Delegation.html#//apple_ref/doc/uid/TP40008195-CH14)设计模式来管理那些交互。
+  
+* 首先使用常规视图设计你的容器。使用常规视图（代替从子视图控制器来的视图）给你一个机会来测试布局约束，并且驱动一个简单环境中的过渡。当常规视图如期工作时，为了你的子视图控制器中的视图交换它们。
+  
+##委托控制给一个子视图控制器
+  
+一个容器视图控制器能够委托一些它自己外观的方面给一个或多个它的子视图控制器。你能够委托控制用下述方式：
+  
+* 让一个子视图控制器决定状态栏样式。为了委托状态栏外观给一个子视图控制器，重写一个或全部两个你的容器视图控制器中的childViewControllerForStatusBarStyle方法和childViewControllerForStatusBarHidden方法。
+  
+* 让子视图控制器指定它自己的推荐偏好尺寸。一个有灵活布局的容器使用子视图控制器自己的[preferredContentSize](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIContentContainer_Ref/index.html#//apple_ref/occ/intfp/UIContentContainer/preferredContentSize)属性来帮助决定子视图控制器的尺寸。
 
 
   

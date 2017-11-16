@@ -26,11 +26,27 @@ Document Word <=> Facebook Api (Object[.Field])
 #### Media
 * <=> AdImage (AdCreative.image_hash)
 * <=> AdVideo (AdCreative.video_id)
-#### URLs <=> 
-#### Link Description <=> 
-#### Display Link <=>
-#### Lead Form <=>
+#### URLs <=> ?
+#### Link Description <=> ?
+#### Display Link <=> ?
+#### Lead Form 
+* <=> Lead
+* <=> LeadGenForm
+* <=> LeadGenQuestion
+* <=> ...
 #### Call To Action <=> AdCreative.call_to_action 
-## 2.3 Audience
-
+## 2.3.1 Duplicate Audience
+#### Audience
+* <=> AdSet.Field.Target
+eg:
+* Targeting.Field.geo_locations: { 'countries': ['China'], }
+* Targeting.Field.genders: [1] 0,1,2
+* Targeting.Field.age_min: 18
+* Targeting.Field.age_max: 65
+* Targeting.Field.exclusinos:
+* Targeting.Field.interests:
+* Targeting.Field.education_statuses: ['HIGH_SCHOOL','HIGH_SCHOOL']
+* Language <=> ?
+* Query <=> TargetingSearch
+## 2.4 Preview
 

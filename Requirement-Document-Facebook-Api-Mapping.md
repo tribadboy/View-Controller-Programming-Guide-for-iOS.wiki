@@ -26,7 +26,11 @@ Document Word <=> Facebook Api (Object[.Field])
 #### Media
 * <=> AdImage (AdCreative.image_hash)
 * <=> AdVideo (AdCreative.video_id)
-     
-
+#### URLs <=> 
+#### Link Description <=> 
+#### Display Link <=>
+#### Lead Form <=>
+#### Call To Action <=> AdCreative.call_to_action 
+## 2.3 Audience
 
 

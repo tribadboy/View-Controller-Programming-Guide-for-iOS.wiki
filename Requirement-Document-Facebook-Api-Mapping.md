@@ -63,6 +63,17 @@ eg:
 * Spend <=> spend(Campaign, AdSet)
 ## 3.1 Test Details - Data
 * Date <=> time_ranges (eg: list<{'since':YYYY-MM-DD,'until':YYYY-MM-DD}>)  
-&emsp;&emsp;&emsp;<=> date_start, date_stop
+&emsp;&emsp;<=> date_start, date_stop
+* Impressions <=> impressions
+* CPC <=> cpc
+* Lead data/Lead Conv/Leads CPA/Pixel ... <=> ?
+## 3.4 Test Details - Test File
+* Format <=> ?
+* Actions <=> AdCreative.CallToActionType  
+eg: Learn More <=> AdCreative.CallToActionType.learn_more
+## 4.1 Manage Accounts
+FB user <=> User => AdAccount => AdAccountUser => Role & Permission  
+&emsp;&emsp;=>access_token
+
 
 

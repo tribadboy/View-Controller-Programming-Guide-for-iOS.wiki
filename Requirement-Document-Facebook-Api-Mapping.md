@@ -67,7 +67,6 @@ eg:
 * CPC <=> cpc
 * Lead data/Lead Conv/Leads CPA/Pixel ... <=> ?
 ## 3.4 Test Details - Test File
-* Format <=> ?
 * Actions <=> AdCreative.CallToActionType  
 eg: Learn More <=> AdCreative.CallToActionType.learn_more
 ## 4.1 Manage Accounts

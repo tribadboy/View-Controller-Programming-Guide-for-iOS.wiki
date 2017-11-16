@@ -1,0 +1,32 @@
+# Requirement Document Facebook Api Mapping
+### Format 
+Document Word <=> Facebook Api (Object[.Field])
+### Version
+###### Requirement Document ver 1115
+###### Python SDK facebookads v2.11
+
+***
+
+## 2.1 Test Create
+#### Ad Account <=> AdAccount
+#### Marketing Objective <=> Campaign.objective
+* Traffic <=> Campaign.Objective.link_clicks
+* Lead Generation <=> Campaign.Objective.lead_generation
+#### Devices  <=> Targetting.device_platforms
+* Mobile <=> Targetting.DevicePlatforms.mobile
+* Desktop <=> Targetting.DevicePlatforms.Desktop
+#### Platform 
+* <=> Targetting.publisher_platforms  (eg: facebook, instagram, messenger, audience_network ...)
+* <=> Targetting.facebook_positions   (eg: feed, right_hand_column, instant_article ...)
+* <=> Targetting.instagram_positions  (eg: stream, story)
+## 2.2 Ad Design
+#### Page <=> Page
+#### Headlines <=> AdCreative.Title
+#### Ad Texts <=> AdCreative.Body
+#### Media
+* <=> AdImage (AdCreative.image_hash)
+* <=> AdVideo (AdCreative.video_id)
+     
+
+
+

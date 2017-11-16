@@ -71,7 +71,7 @@ eg:
 eg: Learn More <=> AdCreative.CallToActionType.learn_more
 ## 4.1 Manage Accounts
 FB user <=> User => AdAccount => AdAccountUser => Role & Permission  
-&emsp;&emsp;=>access_token
+&emsp;&emsp;&emsp;=>access_token
 
 
 

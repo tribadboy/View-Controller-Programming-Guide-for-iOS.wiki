@@ -1,4 +1,3 @@
-# Requirement Document Facebook Api Mapping
 ### Format 
 Document Word <=> Facebook Api (Object[.Field])
 ### Version

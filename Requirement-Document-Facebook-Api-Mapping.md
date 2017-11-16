@@ -49,4 +49,22 @@ eg:
 * Language <=> ?
 * Query <=> TargetingSearch
 ## 2.4 Preview
+* None
+## 2.5 Bid
+* Bid Amount <=> AdSet.bid_amount
+* Budget <=> AdSet.lifetime_budget/AdSet.daily_budget
+* Time <=> AdSet.start_time AdSet.end_time
+* Ad Scheduling <=> AdSet.adset_schedule 
+>     eg: `[ {  'start_minute': 540,  'end_minute': 720,  'days': [1, 2, 3, 4, 5],  }, ]`
+## 3 Test List
+* Status <=> Campaign.status ( 'ACTIVE', 'PAUSED' , 'DELETED' ,'ARCHIVED' )  
+&emsp;&emsp;&emsp; <=> Campaign.effective_status ('ACTIVE','PAUSED','DELETED','PENDING_REVIEW',
+'DISAPPROVED','PREAPPROVED','PENDING_BILLING_INFO','CAMPAIGN_PAUSED','ARCHIVED','ADSET_PAUSED')
+* Clicks <=> clicks(Campaign, AdSet)
+* CTR <=> ctr(Campaign, AdSet)
+* Spend <=> spend(Campaign, AdSet)
+## 3.1 Test Details - Data
+* Date <=> time_ranges (eg: list<{'since':YYYY-MM-DD,'until':YYYY-MM-DD}>)
+&emsp;&emsp;&emsp;<=> date_start, date_stop
+
 

@@ -15,9 +15,12 @@ Document Word <=> Facebook Api (Object[.Field])
 * Mobile <=> Targetting.DevicePlatforms.mobile
 * Desktop <=> Targetting.DevicePlatforms.Desktop
 #### Platform 
-* <=> Targetting.publisher_platforms  (eg: facebook, instagram, messenger, audience_network ...)
-* <=> Targetting.facebook_positions   (eg: feed, right_hand_column, instant_article ...)
-* <=> Targetting.instagram_positions  (eg: stream, story)
+* <=> Targetting.publisher_platforms  
+&emsp;&emsp;&emsp;(eg: facebook, instagram, messenger, audience_network ...)
+* <=> Targetting.facebook_positions   
+&emsp;&emsp;&emsp;(eg: feed, right_hand_column, instant_article ...)
+* <=> Targetting.instagram_positions  
+&emsp;&emsp;&emsp;(eg: stream, story)
 ## 2.2 Ad Design
 #### Page <=> Page
 #### Headlines <=> AdCreative.Title

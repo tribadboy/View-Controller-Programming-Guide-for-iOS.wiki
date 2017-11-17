@@ -33,6 +33,16 @@ Document Word <=> Facebook Api (Object[.Field])
 * <=> LeadGenForm
 * <=> LeadGenQuestion
 * <=> ...
+> eg: AdCreative { name, object_story_spec }  
+&emsp;&emsp;&emsp;AdCreativeObjectStorySpec { page_id, link_data }  
+&emsp;&emsp;&emsp;&emsp;AdCreativeLinkData { link, message, image_hash, caption, description, call_to_action }  
+&emsp;&emsp;&emsp;&emsp;&emsp;  AdCreativeLinkDataCallToAction {
+        'type':'SIGN_UP',
+        'value': {
+            'lead_gen_form_id': form_id,
+        },
+        ...
+    }
 #### Call To Action <=> AdCreative.call_to_action 
 ## 2.3.1 Duplicate Audience
 #### Audience
@@ -42,10 +52,10 @@ eg:
 * Targeting.Field.genders: [1] 0,1,2
 * Targeting.Field.age_min: 18
 * Targeting.Field.age_max: 65
-* Targeting.Field.exclusinos:
+* Targeting.Field.exclusions:
 * Targeting.Field.interests:
 * Targeting.Field.education_statuses: ['HIGH_SCHOOL','HIGH_SCHOOL']
-* Language <=> ?
+* Targeting.Field.locales: 5 (German)
 * Query <=> TargetingSearch
 ## 2.4 Preview
 * None

@@ -33,10 +33,14 @@ Document Word <=> Facebook Api (Object[.Field])
 * <=> LeadGenForm
 * <=> LeadGenQuestion
 * <=> ...
-> eg: AdCreative { name, object_story_spec }  
-&emsp;&emsp;AdCreativeObjectStorySpec { page_id, link_data }  
-&emsp;&emsp;AdCreativeLinkData { link, message, image_hash, caption, description, call_to_action }  
-&emsp;&emsp;AdCreativeLinkDataCallToAction {
+> eg: AdCreative  
+&emsp;&emsp;&emsp;&emsp;{ name, object_story_spec }  
+&emsp;&emsp;AdCreativeObjectStorySpec   
+&emsp;&emsp;&emsp;&emsp;{ page_id, link_data }  
+&emsp;&emsp;AdCreativeLinkData  
+&emsp;&emsp;&emsp;&emsp;{ link, message, image_hash, caption, description, call_to_action }  
+&emsp;&emsp;AdCreativeLinkDataCallToAction    
+&emsp;&emsp;&emsp;&emsp;{
         'type':'SIGN_UP',
         'value': {
             'lead_gen_form_id': form_id,

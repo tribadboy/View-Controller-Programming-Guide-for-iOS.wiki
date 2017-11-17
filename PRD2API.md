@@ -31,6 +31,7 @@ Document Word <=> Facebook Api (Object[.Field])
 #### URLs <=> ?
 #### Link Description <=> ?
 #### Display Link <=> ?
+#### Call To Action <=> AdCreative.call_to_action 
 #### Lead Form 
 * <=> Lead
 * <=> LeadGenForm
@@ -50,7 +51,6 @@ Document Word <=> Facebook Api (Object[.Field])
         },
         ...
     }
-#### Call To Action <=> AdCreative.call_to_action 
 ## 2.3.1 Duplicate Audience
 #### Audience
 * <=> AdSet.Field.Target
@@ -64,8 +64,6 @@ eg:
 * Targeting.Field.education_statuses: ['HIGH_SCHOOL','HIGH_SCHOOL']
 * Targeting.Field.locales: 5 (German)
 * Query <=> TargetingSearch
-## 2.4 Preview
-* None
 ## 2.5 Bid
 * Bid Amount <=> AdSet.bid_amount
 * Budget <=> AdSet.lifetime_budget/AdSet.daily_budget
